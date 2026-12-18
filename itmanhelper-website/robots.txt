@@ -1,4 +1,35 @@
+# IMH IT Man Helper
+# Alle Suchmaschinen und KI-Assistenten dürfen die Seite lesen (wichtig für GEO).
+
 User-agent: *
+Allow: /
+
+# KI-Crawler ausdrücklich erlauben
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://itmanhelper.com/sitemap.xml

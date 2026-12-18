@@ -1,0 +1,40 @@
+# IMH IT Man Helper
+
+> IT-Service und Computerhilfe aus Hamburg: Vor-Ort-Einsätze in Hamburg und Umgebung sowie Fernwartung in ganz Deutschland. Betrieben vom IT-Administrator Niklas mit über 10 Jahren IT-Erfahrung (B.Sc. Information Technology, M.Sc. Informatik; ITIL 4, Microsoft und DATEV zertifiziert). Support auf Deutsch, Englisch und Persisch.
+
+## Kontakt
+- Telefon / WhatsApp: +49 176 32666927
+- E-Mail: info@itmanhelper.com
+- Adresse: Sachsenfeld 4, 20097 Hamburg
+- Erreichbar: Montag bis Samstag und nach Vereinbarung
+- Instagram: @itmanhelper
+
+## Preise
+- Privatkunden: 59 € pro Stunde inkl. MwSt. (vor Ort und Fernwartung); Fernwartung 14,75 € je 15 Minuten
+- Geschäftskunden & Kanzleien: 79 € pro Stunde zzgl. MwSt., Prioritäts-Support; Fernwartung 19,75 € je 15 Minuten
+- Keine versteckten Kosten
+
+## Leistungen
+- PC- und Mac-Hilfe: Windows 10/11, macOS, Einrichtung neuer Geräte, Systemoptimierung, Treiber
+- Microsoft 365, Exchange, SharePoint, Teams und Telefonie (Swyx, Softphone, Teams-Telefonie)
+- DATEV und Kanzlei-IT: DATEV Basis, DATEV DMS, DATEV Unternehmen online, Rechteverwaltung
+- Netzwerk, WLAN und Firewalls: Sophos, Securepoint, UniFi, Cisco Meraki, Aruba, VPN, IPv6
+- Windows Server 2016/2019/2022, Active Directory, GPO, Hyper-V, VMware vSphere, Citrix
+- Datensicherung: Veeam Backup & Replication, Acronis, Terra Cloud
+- Endpoint-Management: Microsoft Intune, Apple-Geräte, Opsi, NinjaOne, Baramundi
+- Smartphone-Hilfe (iPhone, iPad, Android), Virenentfernung, IT-Sicherheit
+
+## Fernwartung
+Unterstützte Tools: HopToDesk, RustDesk, TeamViewer, Microsoft Teams, AnyDesk. Die Verbindung ist verschlüsselt, der Kunde sieht jeden Schritt live und kann die Sitzung jederzeit beenden. Hilfe oft noch am selben Tag.
+
+## Zielgruppen
+Privatpersonen, kleine und mittlere Unternehmen, Steuerberater- und Anwaltskanzleien, Hotels (Sihot).
+
+## Seiten
+- [Startseite](https://itmanhelper.com/): Überblick, Leistungen, Preise, Zertifizierungen, FAQ und Kontakt
+- [Computerhilfe Hamburg](https://itmanhelper.com/computerhilfe-hamburg/): Vor-Ort-Service in Hamburg, Norderstedt und Umgebung
+- [Fernwartung](https://itmanhelper.com/fernwartung/): IT-Hilfe per Fernwartung in ganz Deutschland
+- [DATEV-Support](https://itmanhelper.com/datev-support/): DATEV und Kanzlei-IT für Steuerberater und Rechtsanwälte
+- [IT-Betreuung für Unternehmen](https://itmanhelper.com/it-betreuung-unternehmen/): externer IT-Administrator für KMU
+- [IT-Ratgeber](https://itmanhelper.com/ratgeber/): Anleitungen zu Outlook, WLAN, Viren und DATEV
+- [English](https://itmanhelper.com/en/): IT support in English for Hamburg and Germany

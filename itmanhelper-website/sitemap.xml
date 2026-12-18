@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://itmanhelper.com/</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://itmanhelper.com/impressum</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://itmanhelper.com/datenschutz</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
+<url><loc>https://itmanhelper.com/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
+<url><loc>https://itmanhelper.com/computerhilfe-hamburg/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/datenschutz/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+<url><loc>https://itmanhelper.com/datev-support/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/en/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/fernwartung/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/impressum/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+<url><loc>https://itmanhelper.com/it-betreuung-unternehmen/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/ratgeber/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+<url><loc>https://itmanhelper.com/ratgeber/datev-probleme-nach-update/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+<url><loc>https://itmanhelper.com/ratgeber/outlook-startet-nicht/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+<url><loc>https://itmanhelper.com/ratgeber/virus-auf-dem-pc/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+<url><loc>https://itmanhelper.com/ratgeber/wlan-langsam/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
 </urlset>

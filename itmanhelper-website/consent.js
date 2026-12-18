@@ -59,13 +59,19 @@
     var box = document.createElement('div');
     box.id = 'imh-cookie';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Cookie-Einstellungen');
-    box.innerHTML =
-      '<p><strong>Dürfen wir Besuche zählen?</strong><br>Mit Ihrer Zustimmung nutzen wir Google Analytics, um zu sehen, wie viele Besucher die Website hat und welche Seiten genutzt werden. ' +
-      'Dabei werden Cookies gesetzt und Daten an Google übertragen. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern. ' +
-      '<a href="/datenschutz">Datenschutzerklärung</a></p>' +
-      '<div class="b"><button type="button" data-c="denied">Nur notwendige</button>' +
-      '<button type="button" class="a" data-c="granted">Akzeptieren</button></div>';
+    box.setAttribute('aria-label', 'Cookie');
+    var en = /^en/i.test(document.documentElement.lang || '');
+    box.innerHTML = en
+      ? '<p><strong>May we count visits?</strong><br>With your consent we use Google Analytics to see how many people visit this website and which pages they use. ' +
+        'This sets cookies and transfers data to Google. You can change your choice at any time via “Cookie settings” at the bottom of the page. ' +
+        '<a href="/datenschutz/">Privacy policy</a></p>' +
+        '<div class="b"><button type="button" data-c="denied">Necessary only</button>' +
+        '<button type="button" class="a" data-c="granted">Accept</button></div>'
+      : '<p><strong>Dürfen wir Besuche zählen?</strong><br>Mit Ihrer Zustimmung nutzen wir Google Analytics, um zu sehen, wie viele Besucher die Website hat und welche Seiten genutzt werden. ' +
+        'Dabei werden Cookies gesetzt und Daten an Google übertragen. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern. ' +
+        '<a href="/datenschutz/">Datenschutzerklärung</a></p>' +
+        '<div class="b"><button type="button" data-c="denied">Nur notwendige</button>' +
+        '<button type="button" class="a" data-c="granted">Akzeptieren</button></div>';
     box.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute && e.target.getAttribute('data-c');
       if (!v) return;
