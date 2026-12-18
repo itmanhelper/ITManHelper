@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Tailwind CSS (lokal gebaut, kein CDN) -->
+<link rel="stylesheet" href="/styles.css">
+
+<!-- FontAwesome für Icons (lokal) -->
+<link rel="stylesheet" href="/fontawesome/css/all.min.css">
+
+<!-- Schrift Inter (lokal, DSGVO-konform – keine Verbindung zu Google) -->
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+<style>
+@font-face {
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-display: swap;
+src: url('/fonts/inter-400.woff2') format('woff2');
+}
+@font-face {
+font-family: 'Inter';
+font-style: normal;
+font-weight: 500;
+font-display: swap;
+src: url('/fonts/inter-500.woff2') format('woff2');
+}
+@font-face {
+font-family: 'Inter';
+font-style: normal;
+font-weight: 600;
+font-display: swap;
+src: url('/fonts/inter-600.woff2') format('woff2');
+}
+@font-face {
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-display: swap;
+src: url('/fonts/inter-700.woff2') format('woff2');
+}
+@font-face {
+font-family: 'Inter';
+font-style: normal;
+font-weight: 800;
+font-display: swap;
+src: url('/fonts/inter-800.woff2') format('woff2');
+}
+@font-face {
+font-family: 'Inter';
+font-style: normal;
+font-weight: 900;
+font-display: swap;
+src: url('/fonts/inter-900.woff2') format('woff2');
+}
+body {
+font-family: 'Inter', system-ui, sans-serif;
+background-color: #FFFFFF;
+color: #0D0D0D;
+}
+::-webkit-scrollbar {
+width: 8px;
+height: 8px;
+}
+::-webkit-scrollbar-track {
+background: #F5F5F7;
+}
+::-webkit-scrollbar-thumb {
+background: #A3A3A3;
+border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #D61F26;
+}
+</style>
+
+<!-- Basis -->
+<title>Computerhilfe Hamburg &amp; Fernwartung | IT Man Helper (IMH)</title>
+<meta name="description" content="IT-Techniker Niklas hilft bei PC, Mac, Microsoft 365, DATEV, Netzwerk &amp; Backup – vor Ort in Hamburg oder per Fernwartung. Ab 59 €/Std., oft am selben Tag.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://itmanhelper.com/">
+<meta name="author" content="Niklas – IMH IT Man Helper">
+<meta name="theme-color" content="#dc1e26">
+
+<!-- Lokales SEO -->
+<meta name="geo.region" content="DE-HH">
+<meta name="geo.placename" content="Hamburg">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="icon" href="/logo.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn-Vorschau) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="IMH IT Man Helper">
+<meta property="og:title" content="Computerhilfe Hamburg &amp; Fernwartung – IT Man Helper">
+<meta property="og:description" content="Schnelle IT-Hilfe vor Ort in Hamburg und per Fernwartung deutschlandweit. 10+ Jahre Erfahrung, ITIL 4 &amp; Microsoft zertifiziert. Ab 59 €/Std.">
+<meta property="og:url" content="https://itmanhelper.com/">
+<meta property="og:image" content="https://itmanhelper.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IMH IT Man Helper – Computerhilfe Hamburg">
+
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Computerhilfe Hamburg &amp; Fernwartung – IT Man Helper">
+<meta name="twitter:description" content="IT-Hilfe vor Ort in Hamburg und per Fernwartung. Ab 59 €/Std.">
+<meta name="twitter:image" content="https://itmanhelper.com/og-image.jpg">
+
+<!-- Strukturierte Daten: Google Rich Results + KI-Suchen (GEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LocalBusiness",
+        "ProfessionalService"
+      ],
+      "@id": "https://itmanhelper.com/#business",
+      "name": "IMH IT Man Helper",
+      "alternateName": [
+        "IT Man Helper",
+        "IMH"
+      ],
+      "description": "IT-Service und Computerhilfe vor Ort in Hamburg und per Fernwartung deutschlandweit – für Privatkunden, Unternehmen und Steuerkanzleien. Schwerpunkte: PC/Mac, Microsoft 365, DATEV, Windows Server, Netzwerk/Firewall und Backup.",
+      "url": "https://itmanhelper.com/",
+      "telephone": "+4917632666927",
+      "email": "info@itmanhelper.com",
+      "image": "https://itmanhelper.com/og-image.jpg",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://itmanhelper.com/logo.png"
+      },
+      "priceRange": "59–79 € / Std.",
+      "currenciesAccepted": "EUR",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Sachsenfeld 4",
+        "postalCode": "20097",
+        "addressLocality": "Hamburg",
+        "addressRegion": "Hamburg",
+        "addressCountry": "DE"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hamburg"
+        },
+        {
+          "@type": "Country",
+          "name": "Deutschland"
+        }
+      ],
+      "availableLanguage": [
+        "de",
+        "en",
+        "fa"
+      ],
+      "founder": {
+        "@id": "https://itmanhelper.com/#niklas"
+      },
+      "hasMap": "https://maps.app.goo.gl/uGx91Wq9pyogdf7m7",
+      "sameAs": [
+        "https://www.instagram.com/itmanhelper/",
+        "https://maps.app.goo.gl/uGx91Wq9pyogdf7m7"
+      ],
+      "knowsAbout": [
+        "Computerhilfe",
+        "Fernwartung",
+        "Microsoft 365",
+        "Microsoft Intune",
+        "Exchange",
+        "Microsoft Teams Telefonie",
+        "DATEV",
+        "DATEV DMS",
+        "DATEV Unternehmen online",
+        "Kanzlei-IT",
+        "Windows Server",
+        "Active Directory",
+        "VMware vSphere",
+        "Hyper-V",
+        "Sophos",
+        "Securepoint",
+        "UniFi",
+        "Veeam Backup",
+        "Virenentfernung",
+        "ITIL 4"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "IT-Leistungen",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "IT-Hilfe für Privatkunden (vor Ort & Fernwartung)",
+            "description": "PC, Laptop, Mac, Drucker, WLAN und E-Mail. Fernwartung 14,75 € je 15 Minuten.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "59.00",
+              "priceCurrency": "EUR",
+              "unitCode": "HUR",
+              "valueAddedTaxIncluded": true
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "IT-Support für Geschäftskunden & Kanzleien",
+            "description": "IT-Administration, Server, Microsoft 365 und DATEV mit Prioritäts-Support. Fernwartung 19,75 € je 15 Minuten.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "79.00",
+              "priceCurrency": "EUR",
+              "unitCode": "HUR",
+              "valueAddedTaxIncluded": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://itmanhelper.com/#niklas",
+      "name": "Niklas",
+      "jobTitle": "IT-Techniker & Inhaber",
+      "worksFor": {
+        "@id": "https://itmanhelper.com/#business"
+      },
+      "knowsLanguage": [
+        "de",
+        "en",
+        "fa"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "ITIL 4 Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft 365 Fundamentals"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft Azure Fundamentals"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft Intune Fundamentals"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Veeam Backup & Replication"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "VMware vSphere ESXi and vCenter Administration"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "DATEV DMS Einrichtung (Modul 1 & 2)"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://itmanhelper.com/#website",
+      "url": "https://itmanhelper.com/",
+      "name": "IMH IT Man Helper",
+      "inLanguage": "de-DE",
+      "publisher": {
+        "@id": "https://itmanhelper.com/#business"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://itmanhelper.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie schnell bekomme ich Unterstützung bei einem akuten PC-Problem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per Fernwartung (HopToDesk, RustDesk, TeamViewer, Microsoft Teams oder AnyDesk) oft noch am selben Tag innerhalb kurzer Zeit. Für Vor-Ort-Einsätze in Hamburg (20097 / 22179) vereinbaren wir kurzfristig einen Termin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist die Fernwartung sicher für meine Daten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, absolut. Die Verbindung wird Ende-zu-Ende verschlüsselt, Sie sehen jeden Schritt live auf Ihrem Bildschirm und können die Sitzung jederzeit beenden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Betreuen Sie sowohl Privatpersonen als auch Firmen und Kanzleien?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja! Durch über 10 Jahre IT-Erfahrung sowie Zertifizierungen in ITIL 4, DATEV, Microsoft 365 und Intune sowie Praxis mit Sophos-Firewalls betreuen wir Privathaushalte ebenso wie Unternehmen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet Computerhilfe in Hamburg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Privatkunden zahlen 59 € pro Stunde inkl. MwSt., per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde zzgl. MwSt., per Fernwartung 19,75 € je 15 Minuten. Es gibt keine versteckten Kosten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Programme brauche ich für die Fernwartung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sie können HopToDesk, RustDesk, TeamViewer, Microsoft Teams oder AnyDesk nutzen. Laden Sie einfach eines der Programme über die Download-Links auf dieser Seite herunter und geben Sie Niklas Ihre Verbindungs-ID durch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Helfen Sie auch bei DATEV und Kanzlei-IT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Niklas ist in DATEV Basis, DATEV DMS (Modul 1 & 2) und DATEV Unternehmen online geschult und richtet DATEV, Rechteverwaltung und Microsoft 365 für Kanzleien ein."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "In welchen Sprachen bieten Sie IT-Support an?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der IT-Support ist auf Deutsch, Englisch und Persisch (Farsi) möglich."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</head>
+<body class="bg-white text-[#0D0D0D] antialiased selection:bg-[#D61F26] selection:text-white pb-20 md:pb-0">
+
+<!-- ===================================================================== -->
+<!-- 1. TOP BAR + FERNWARTUNGS-APPS -->
+<!-- ===================================================================== -->
+<div id="top-bar" class="bg-[#0D0D0D] text-neutral-200 text-xs py-2.5 px-4 border-b border-neutral-800">
+<div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-center justify-between gap-2.5">
+<div class="flex items-center gap-2 font-medium whitespace-nowrap">
+<span class="inline-block w-2 h-2 rounded-full bg-[#D61F26] animate-pulse shrink-0"></span>
+<span id="ui-topbar-badge">Über 10 Jahre IT-Erfahrung · Vor Ort in Hamburg & Fernwartung deutschlandweit</span>
+</div>
+
+<div class="flex flex-wrap items-center justify-center gap-1.5">
+<span id="ui-topbar-dl-label" class="text-neutral-400 font-semibold mr-0.5 hidden sm:inline whitespace-nowrap">Fernwartung:</span>
+<a href="https://hoptodesk.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-neutral-800/90 hover:bg-[#D61F26] border border-neutral-700/70 text-white px-2.5 py-1 rounded-md transition font-medium whitespace-nowrap" title="HopToDesk herunterladen">
+<i class="fa-solid fa-desktop text-[#D61F26]"></i>
+<span>HopToDesk</span>
+</a>
+<a href="https://rustdesk.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-neutral-800/90 hover:bg-[#D61F26] border border-neutral-700/70 text-white px-2.5 py-1 rounded-md transition font-medium whitespace-nowrap" title="RustDesk herunterladen">
+<i class="fa-solid fa-shield-halved text-[#D61F26]"></i>
+<span>RustDesk</span>
+</a>
+<a href="https://www.teamviewer.com/de/download/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-neutral-800/90 hover:bg-[#D61F26] border border-neutral-700/70 text-white px-2.5 py-1 rounded-md transition font-medium whitespace-nowrap" title="TeamViewer herunterladen">
+<i class="fa-solid fa-headset text-[#D61F26]"></i>
+<span>TeamViewer</span>
+</a>
+<a href="https://www.microsoft.com/de-de/microsoft-teams/download-app" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-neutral-800/90 hover:bg-[#D61F26] border border-neutral-700/70 text-white px-2.5 py-1 rounded-md transition font-medium whitespace-nowrap" title="Microsoft Teams herunterladen">
+<i class="fa-brands fa-microsoft text-[#D61F26]"></i>
+<span>Teams</span>
+</a>
+<a href="https://anydesk.com/de/downloads" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-neutral-800/90 hover:bg-[#D61F26] border border-neutral-700/70 text-white px-2.5 py-1 rounded-md transition font-medium whitespace-nowrap" title="AnyDesk herunterladen">
+<i class="fa-solid fa-bolt text-[#D61F26]"></i>
+<span>AnyDesk</span>
+</a>
+</div>
+
+<div class="flex items-center gap-3 whitespace-nowrap">
+<a id="ui-topbar-phone" href="tel:+4917632666927" class="hover:text-white transition flex items-center gap-1.5 font-semibold">
+<i class="fa-solid fa-phone text-[#D61F26]"></i>
+<span>+49 176 32666927</span>
+</a>
+<span class="text-neutral-700">|</span>
+<a id="ui-topbar-whatsapp" href="https://wa.me/4917632666927" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-white transition font-medium">
+<i class="fa-brands fa-whatsapp text-[#D61F26]"></i>
+<span>WhatsApp</span>
+</a>
+<span class="hidden sm:inline text-neutral-700">|</span>
+<a id="ui-topbar-insta" href="https://www.instagram.com/itmanhelper/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1 hover:text-white transition">
+<i class="fa-brands fa-instagram text-[#D61F26]"></i>
+<span id="ui-topbar-insta-label">@itmanhelper</span>
+</a>
+</div>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 2. STICKY NAVIGATION HEADER MIT INTEGRIERTEM LOGO -->
+<!-- ===================================================================== -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20 gap-4">
+
+<!-- Brand Logo -->
+<a href="#top" class="flex items-center gap-3 group shrink-0">
+<div class="relative w-12 h-12 md:w-13 md:h-13 rounded-full bg-[#F2F2F2] border border-neutral-300 flex items-center justify-center overflow-hidden shrink-0 shadow-sm group-hover:scale-105 transition">
+<img src="data:image/webp;base64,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" alt="IMH IT Man Helper Logo – Computerhilfe Hamburg" width="96" height="96" class="w-full h-full object-contain p-0.5" decoding="async">
+</div>
+<div class="leading-none">
+<div class="flex items-center gap-1.5 font-extrabold text-base md:text-lg tracking-tight whitespace-nowrap">
+<span class="bg-[#D61F26] text-white text-xs font-black px-2 py-0.5 rounded">IMH</span>
+<span class="text-neutral-300 font-light">|</span>
+<span class="text-[#0D0D0D]">IT <span class="text-[#D61F26]">Man</span> Helper</span>
+</div>
+<div id="ui-brand-sub" class="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mt-1.5 whitespace-nowrap">IT-Service & Computerhilfe</div>
+</div>
+</a>
+
+<!-- Desktop Navigation -->
+<nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] xl:text-sm font-semibold text-neutral-800 whitespace-nowrap">
+<a href="#top" id="nav-home" class="hover:text-[#D61F26] transition">Startseite</a>
+<a href="#remote-apps" id="nav-apps" class="hover:text-[#D61F26] transition text-[#D61F26]">Fernwartungs-Apps</a>
+<a href="#services" id="nav-services" class="hover:text-[#D61F26] transition">Leistungen</a>
+<a href="#qualifications" id="nav-qual" class="hover:text-[#D61F26] transition">Zertifizierungen</a>
+<a href="#pricing" id="nav-prices" class="hover:text-[#D61F26] transition">Preise</a>
+<button onclick="openRegionModal()" id="nav-locations" class="hover:text-[#D61F26] transition inline-flex items-center gap-1">
+<span>Standorte</span>
+<i class="fa-solid fa-chevron-down text-[10px] text-[#D61F26]"></i>
+</button>
+<a href="#contact" id="nav-contact" class="hover:text-[#D61F26] transition">Kontakt</a>
+</nav>
+
+<!-- Right Controls -->
+<div class="flex items-center gap-2.5 shrink-0">
+<div class="flex items-center bg-[#F5F5F7] p-1 rounded-lg border border-neutral-300 shrink-0" role="group" aria-label="Language Switcher">
+<button onclick="setLanguage('de')" id="btn-lang-de" class="px-2.5 py-1 text-xs font-bold rounded-md transition bg-[#0D0D0D] text-white shadow-sm">DE</button>
+<button onclick="setLanguage('en')" id="btn-lang-en" class="px-2.5 py-1 text-xs font-bold rounded-md transition text-neutral-700 hover:text-black">EN</button>
+</div>
+
+<a id="header-call-btn" href="tel:+4917632666927" class="hidden sm:inline-flex items-center gap-2 bg-[#D61F26] hover:bg-[#B0161C] text-white font-bold text-xs xl:text-sm px-4 py-2.5 rounded-xl shadow-sm transition whitespace-nowrap">
+<i class="fa-solid fa-phone"></i>
+<span id="ui-header-cta">Jetzt anrufen</span>
+</a>
+
+<button onclick="toggleMobileMenu()" aria-label="Menü öffnen" class="lg:hidden p-2.5 rounded-xl border border-neutral-300 text-[#0D0D0D] hover:bg-neutral-100">
+<i class="fa-solid fa-bars"></i>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Mobile Dropdown Navigation -->
+<div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-neutral-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+<a href="#top" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-[#0D0D0D] hover:bg-neutral-100" id="m-nav-home">Startseite</a>
+<a href="#remote-apps" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-[#D61F26] hover:bg-neutral-100" id="m-nav-apps">Fernwartungs-Apps</a>
+<a href="#services" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-[#0D0D0D] hover:bg-neutral-100" id="m-nav-services">Leistungen</a>
+<a href="#qualifications" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-[#0D0D0D] hover:bg-neutral-100" id="m-nav-qual">Zertifizierungen & Qualifikationen</a>
+<a href="#pricing" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-[#0D0D0D] hover:bg-neutral-100" id="m-nav-prices">Preise</a>
+<button onclick="toggleMobileMenu(); openRegionModal();" class="w-full text-left py-2 px-3 rounded-lg font-semibold text-[#0D0D0D] hover:bg-neutral-100" id="m-nav-locations">Standorte wählen</button>
+<a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-[#0D0D0D] hover:bg-neutral-100" id="m-nav-contact">Kontakt & Anfahrt</a>
+</div>
+</header>
+
+<!-- ===================================================================== -->
+<!-- 3. HERO SECTION & DIREKT-HILFE KARTE -->
+<!-- ===================================================================== -->
+<section id="top" class="relative overflow-hidden bg-gradient-to-b from-[#0D0D0D] via-[#141414] to-[#1E1E1E] text-white border-b border-neutral-800">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#FFFFFF 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-[#D61F26]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+<div class="grid lg:grid-cols-12 gap-10 items-center">
+
+<!-- Left Column -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/15 text-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-[#D61F26]"></span>
+<span id="ui-hero-pill">Über 10 Jahre IT-Erfahrung · ITIL 4 & Microsoft zertifiziert</span>
+</div>
+
+<h1 id="ui-hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.12]">Schnelle <span class="text-[#D61F26]">Computerhilfe</span> & IT-Support – Vor Ort in Hamburg & per Fernwartung</h1>
+
+<p id="ui-hero-subtitle" class="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">Kompetente Hilfe bei PC, Mac, Windows Server, DATEV, Netzwerk, WLAN, Virenentfernung und Datensicherung. Transparente Preise, direkte Ansprechpartner und schnelle Lösungen für Privat- & Geschäftskunden.</p>
+
+<!-- Region Selector Bar -->
+<div class="bg-white text-[#0D0D0D] p-3 sm:p-4 rounded-2xl shadow-xl border border-neutral-200 max-w-2xl">
+<label for="region-search-input" id="ui-region-label" class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">Service-Region oder PLZ wählen (Vor-Ort-Service oder Fernwartung)</label>
+<div class="flex flex-col sm:flex-row gap-2.5">
+<div class="relative flex-1">
+<i class="fa-solid fa-location-dot text-[#D61F26] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+<input id="region-search-input" type="text" oninput="filterQuickRegions(this.value)" placeholder="z. B. 20097 / 22179 Hamburg, Norderstedt, Lüneburg oder Fernwartung..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#D61F26]">
+</div>
+<button onclick="openRegionModal()" id="ui-region-btn" class="bg-[#D61F26] hover:bg-[#B0161C] text-white font-bold text-sm px-5 py-3 rounded-xl transition shrink-0 shadow-sm">Alle Regionen</button>
+</div>
+<div id="selected-region-banner" class="mt-3 pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#D61F26]/10 text-[#D61F26] font-bold">✓</span>
+<span id="selected-region-text" class="font-semibold text-[#0D0D0D]">Aktiver Standort: Hamburg 20097 / 22179 (Vor-Ort-Service + Fernwartung verfügbar)</span>
+</div>
+<a href="#pricing" id="ui-region-price-link" class="text-[#D61F26] font-bold hover:underline">Zu den Preisen →</a>
+</div>
+</div>
+
+<!-- Trust Badges -->
+<div class="grid grid-cols-3 gap-3 sm:gap-6 pt-2 max-w-xl">
+<div class="border-l-2 border-[#D61F26] pl-3">
+<div class="text-xl sm:text-2xl font-black text-white">10+ Jahre</div>
+<div id="ui-stat-1" class="text-xs text-neutral-400 font-medium">IT-Erfahrung</div>
+</div>
+<div class="border-l-2 border-[#D61F26] pl-3">
+<div id="ui-stat-count" class="text-xl sm:text-2xl font-black text-white">19</div>
+<div id="ui-stat-2" class="text-xs text-neutral-400 font-medium">Zertifizierungen</div>
+</div>
+<div class="border-l-2 border-[#D61F26] pl-3">
+<div class="text-xl sm:text-2xl font-black text-white">DE & EN</div>
+<div id="ui-stat-3" class="text-xs text-neutral-400 font-medium">Zweisprachiger Support</div>
+</div>
+</div>
+</div>
+
+<!-- Right Column: Direkt-Hilfe & Notdienst Karte mit integriertem Logo -->
+<div class="lg:col-span-5">
+<div class="bg-white text-[#0D0D0D] rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#D61F26]/20 relative">
+<div class="absolute -top-3.5 right-6 bg-[#D61F26] text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+<span id="ui-card-badge">Direkt-Hilfe & Notdienst</span>
+</div>
+
+<div class="flex items-center gap-4 pb-5 mb-5 border-b border-neutral-200">
+<div class="w-20 h-20 rounded-full bg-[#F2F2F2] border-2 border-[#D61F26]/30 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+<img src="data:image/webp;base64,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" alt="IMH IT Man Helper – IT-Techniker Niklas" width="96" height="96" class="w-full h-full object-contain p-0.5" decoding="async">
+</div>
+<div>
+<h2 class="text-xl font-black text-[#0D0D0D]">IMH <span class="text-[#D61F26]">IT Man</span> Helper</h2>
+<p id="ui-card-sub" class="text-xs font-semibold text-neutral-600 mt-0.5">Ihr persönlicher IT-Techniker in Hamburg & Remote</p>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+<span id="ui-card-status" class="text-xs font-bold text-neutral-800">Mo–Sa & nach Vereinbarung erreichbar</span>
+</div>
+</div>
+</div>
+
+<div class="space-y-3">
+<a id="card-phone-link" href="tel:+4917632666927" class="flex items-center justify-between w-full bg-[#D61F26] hover:bg-[#B0161C] text-white font-bold px-4 py-3.5 rounded-xl transition shadow-md group">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center">
+<i class="fa-solid fa-phone"></i>
+</div>
+<div class="text-left">
+<div id="ui-btn-call-label" class="text-[11px] uppercase tracking-wider text-red-100">Sofort anrufen</div>
+<div id="card-phone-text" class="text-base font-extrabold">+49 176 32666927</div>
+</div>
+</div>
+<span class="text-lg group-hover:translate-x-1 transition">→</span>
+</a>
+
+<a id="card-wa-link" href="https://wa.me/4917632666927" target="_blank" rel="noopener" class="flex items-center justify-between w-full bg-[#0D0D0D] hover:bg-neutral-800 text-white font-bold px-4 py-3 rounded-xl transition">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-[#D61F26]">
+<i class="fa-brands fa-whatsapp text-lg"></i>
+</div>
+<div class="text-left">
+<div id="ui-btn-wa-label" class="text-[11px] uppercase tracking-wider text-neutral-400">WhatsApp Chat & Foto senden</div>
+<div class="text-sm font-bold">WhatsApp Direktnachricht</div>
+</div>
+</div>
+<span class="text-neutral-400">↗</span>
+</a>
+
+<div class="grid grid-cols-2 gap-2.5 pt-1">
+<a id="card-email-link" href="mailto:info@itmanhelper.com" class="flex items-center gap-2.5 p-3 rounded-xl border border-neutral-200 hover:border-[#D61F26] bg-[#F5F5F7] hover:bg-white transition">
+<i class="fa-solid fa-envelope text-[#D61F26] text-base shrink-0"></i>
+<div class="min-w-0">
+<div class="text-[10px] font-bold uppercase text-neutral-500">E-Mail</div>
+<div class="text-xs font-extrabold text-[#0D0D0D] truncate">info@itmanhelper.com</div>
+</div>
+</a>
+
+<a id="card-maps-link" href="https://maps.app.goo.gl/uGx91Wq9pyogdf7m7" target="_blank" rel="noopener" class="flex items-center gap-2.5 p-3 rounded-xl border border-neutral-200 hover:border-[#D61F26] bg-[#F5F5F7] hover:bg-white transition">
+<i class="fa-solid fa-star text-[#D61F26] text-base shrink-0"></i>
+<div class="min-w-0">
+<div class="text-[10px] font-bold uppercase text-neutral-500">Google Maps</div>
+<div id="card-address-short" class="text-xs font-extrabold text-[#0D0D0D] truncate">Standort & Bewertungen</div>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 4. FERNWARTUNGS-APPS SCHNELLSTART -->
+<!-- ===================================================================== -->
+<section id="remote-apps" class="py-14 bg-[#F5F5F7] border-b border-neutral-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-10">
+<span class="text-xs font-extrabold uppercase tracking-widest text-[#D61F26]">Direkt-Verbindung</span>
+<h2 id="ui-apps-title" class="text-2xl sm:text-3xl font-black text-[#0D0D0D] mt-1">Sofortige Fernwartung starten</h2>
+<p id="ui-apps-sub" class="text-sm text-neutral-600 mt-2">Wählen Sie Ihr bevorzugtes Tool für den Remote-Support – kostenfrei herunterladen, starten und Sitzungs-ID durchgeben:</p>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<a href="https://hoptodesk.com/" target="_blank" rel="noopener" class="p-5 border border-neutral-200 bg-white rounded-2xl hover:shadow-lg transition flex flex-col items-center justify-center group hover:border-[#D61F26]">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] text-[#0D0D0D] group-hover:text-white flex items-center justify-center text-2xl mb-3 transition">
+<i class="fa-solid fa-desktop"></i>
+</div>
+<span class="font-extrabold text-sm text-[#0D0D0D]">HopToDesk</span>
+<span class="text-xs text-neutral-500 group-hover:text-[#D61F26] font-semibold mt-1">Download <i class="fa-solid fa-download ml-1"></i></span>
+</a>
+
+<a href="https://rustdesk.com/" target="_blank" rel="noopener" class="p-5 border border-neutral-200 bg-white rounded-2xl hover:shadow-lg transition flex flex-col items-center justify-center group hover:border-[#D61F26]">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] text-[#0D0D0D] group-hover:text-white flex items-center justify-center text-2xl mb-3 transition">
+<i class="fa-solid fa-shield-halved"></i>
+</div>
+<span class="font-extrabold text-sm text-[#0D0D0D]">RustDesk</span>
+<span class="text-xs text-neutral-500 group-hover:text-[#D61F26] font-semibold mt-1">Download <i class="fa-solid fa-download ml-1"></i></span>
+</a>
+
+<a href="https://www.teamviewer.com/de/download/" target="_blank" rel="noopener" class="p-5 border border-neutral-200 bg-white rounded-2xl hover:shadow-lg transition flex flex-col items-center justify-center group hover:border-[#D61F26]">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] text-[#0D0D0D] group-hover:text-white flex items-center justify-center text-2xl mb-3 transition">
+<i class="fa-solid fa-headset"></i>
+</div>
+<span class="font-extrabold text-sm text-[#0D0D0D]">TeamViewer</span>
+<span class="text-xs text-neutral-500 group-hover:text-[#D61F26] font-semibold mt-1">Download <i class="fa-solid fa-download ml-1"></i></span>
+</a>
+
+<a href="https://www.microsoft.com/de-de/microsoft-teams/download-app" target="_blank" rel="noopener" class="p-5 border border-neutral-200 bg-white rounded-2xl hover:shadow-lg transition flex flex-col items-center justify-center group hover:border-[#D61F26]">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] text-[#0D0D0D] group-hover:text-white flex items-center justify-center text-2xl mb-3 transition">
+<i class="fa-brands fa-microsoft"></i>
+</div>
+<span class="font-extrabold text-sm text-[#0D0D0D]">Microsoft Teams</span>
+<span class="text-xs text-neutral-500 group-hover:text-[#D61F26] font-semibold mt-1">Download <i class="fa-solid fa-download ml-1"></i></span>
+</a>
+
+<a href="https://anydesk.com/de/downloads" target="_blank" rel="noopener" class="p-5 border border-neutral-200 bg-white rounded-2xl hover:shadow-lg transition flex flex-col items-center justify-center group hover:border-[#D61F26] col-span-2 md:col-span-1">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] text-[#0D0D0D] group-hover:text-white flex items-center justify-center text-2xl mb-3 transition">
+<i class="fa-solid fa-bolt"></i>
+</div>
+<span class="font-extrabold text-sm text-[#0D0D0D]">AnyDesk</span>
+<span class="text-xs text-neutral-500 group-hover:text-[#D61F26] font-semibold mt-1">Download <i class="fa-solid fa-download ml-1"></i></span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 5. ABLAUF & LEISTUNGEN -->
+<!-- ===================================================================== -->
+<section class="py-14 bg-white border-b border-neutral-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-10">
+<span class="text-xs font-extrabold uppercase tracking-widest text-[#D61F26]">Einfach & Transparent</span>
+<h2 id="ui-steps-title" class="text-2xl sm:text-3xl font-black text-[#0D0D0D] mt-1">So funktioniert IMH IT Man Helper</h2>
+</div>
+
+<div class="grid md:grid-cols-3 gap-6">
+<div class="bg-[#F5F5F7] p-6 rounded-2xl border border-neutral-200 shadow-sm relative">
+<div class="w-10 h-10 rounded-xl bg-[#0D0D0D] text-white font-black flex items-center justify-center mb-4">1</div>
+<h3 id="ui-step1-title" class="text-lg font-extrabold text-[#0D0D0D] mb-2">Problem schildern</h3>
+<p id="ui-step1-desc" class="text-sm text-neutral-600 leading-relaxed">Rufen Sie uns an, schreiben Sie per WhatsApp oder nutzen Sie das Formular. Wir klären sofort, ob Fernwartung oder ein Vor-Ort-Termin sinnvoll ist.</p>
+</div>
+<div class="bg-[#F5F5F7] p-6 rounded-2xl border border-neutral-200 shadow-sm relative">
+<div class="w-10 h-10 rounded-xl bg-[#D61F26] text-white font-black flex items-center justify-center mb-4">2</div>
+<h3 id="ui-step2-title" class="text-lg font-extrabold text-[#0D0D0D] mb-2">Schnelle Lösung (Vor Ort / Remote)</h3>
+<p id="ui-step2-desc" class="text-sm text-neutral-600 leading-relaxed">Per verschlüsselter Fernwartung helfen wir oft innerhalb weniger Minuten – oder kommen direkt zu Ihnen nach Hause bzw. ins Büro in Hamburg & Umgebung.</p>
+</div>
+<div class="bg-[#F5F5F7] p-6 rounded-2xl border border-neutral-200 shadow-sm relative">
+<div class="w-10 h-10 rounded-xl bg-[#0D0D0D] text-white font-black flex items-center justify-center mb-4">3</div>
+<h3 id="ui-step3-title" class="text-lg font-extrabold text-[#0D0D0D] mb-2">Faire Abrechnung & Sicherheit</h3>
+<p id="ui-step3-desc" class="text-sm text-neutral-600 leading-relaxed">Klare Stundensätze bzw. 15-Minuten-Takte bei Fernwartung ohne versteckte Kosten. Mit ordentlicher Rechnung für Privat- und Geschäftskunden.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 6. LEISTUNGSSPEKTRUM -->
+<!-- ===================================================================== -->
+<section id="services" class="py-16 md:py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<span class="text-xs font-extrabold uppercase tracking-widest text-[#D61F26]">Komplett-Service aus einer Hand</span>
+<h2 id="ui-services-title" class="text-3xl sm:text-4xl font-black text-[#0D0D0D] mt-1">Unsere IT-Leistungen</h2>
+</div>
+<p id="ui-services-sub" class="text-sm text-neutral-600 max-w-md">Vom privaten Windows- oder Apple-PC bis zur Kanzlei- & Unternehmens-IT mit DATEV, Windows Server, Sophos Firewall, Intune und VoIP-Telefonanlage.</p>
+</div>
+
+<div id="services-grid" data-prerendered="1" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">💻</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">PC- &amp; Mac-Hilfe vor Ort &amp; Remote</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">Fehlerbehebung für Windows 10/11 und macOS, Einrichtung neuer Geräte, Systemoptimierung und Treiber-Support.</p>
+</div>
+
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">📞</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">Microsoft 365, Exchange, Teams &amp; Telefonie</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">Einrichtung und Betreuung von Office 365, Exchange Server, MS SharePoint, Swyx, Softphone &amp; Microsoft Teams Telefonie.</p>
+</div>
+
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">🏢</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">DATEV Einrichtung &amp; Kanzlei-IT</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">DATEV Basis, DATEV DMS (Modul 1 &amp; 2), DATEV Unternehmen online, Rechteverwaltung sowie Microsoft 365 für Kanzleien.</p>
+</div>
+
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">🌐</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">Netzwerk, WLAN &amp; Firewalls</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">Administration von Sophos, Securepoint, UniFi, Cisco Meraki, Aruba, HP, TP-Link, D-Link, VPN und IPv6-Netzwerken.</p>
+</div>
+
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">🖥️</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">Windows Server, AD &amp; Virtualisierung</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">Windows Server 2016/2019/2022, Active Directory, Gruppenrichtlinien (GPO), Hyper-V, VMware vSphere ESXi/vCenter &amp; Citrix.</p>
+</div>
+
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">💾</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">Datensicherung, Backup &amp; Recovery</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">Zuverlässige Backup- und Wiederherstellungskonzepte mit Veeam Backup &amp; Replication, Acronis und Terra Cloud.</p>
+</div>
+
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">📲</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">Endpoint Management &amp; Rollout</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">Zentrale Geräteverwaltung und Softwareverteilung mit Microsoft Intune, Apple (macOS/iOS/iPadOS), Opsi, NinjaOne, Baramundi &amp; RDM.</p>
+</div>
+
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">🛡️</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">Smartphone-Hilfe &amp; IT-Sicherheit</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">Einrichtung von iPhone, iPad &amp; Android, Kontoumzug, Sicherheitsrichtlinien, Virenentfernung und Systemhärtung.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 7. ZERTIFIZIERUNGEN & SKILLS -->
+<!-- ===================================================================== -->
+<section id="qualifications" class="py-16 md:py-20 bg-[#0D0D0D] text-white border-y border-neutral-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+<div>
+<div class="inline-flex items-center gap-2 bg-[#D61F26]/20 border border-[#D61F26]/40 text-[#D61F26] px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+<span>10 Jahre IT-Praxis · Nachgewiesene Expertise</span>
+</div>
+<h2 id="ui-qual-title" class="text-3xl sm:text-4xl font-black text-white">Zertifizierungen & IT-Qualifikationen</h2>
+</div>
+<p id="ui-qual-sub" class="text-sm text-neutral-400 max-w-xl">Kontinuierliche Weiterbildung in ITIL 4, Microsoft Cloud (Azure, Intune, M365), DATEV-Kanzleilösungen, Virtualisierung (VMware, Hyper-V) und Enterprise-Netzwerksicherheit.</p>
+</div>
+
+<div class="flex flex-wrap gap-2 mb-8">
+<button onclick="setQualTab('all')" id="qtab-all" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#D61F26] text-white transition">Alle Nachweise</button>
+<button onclick="setQualTab('certs')" id="qtab-certs" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-neutral-300 hover:bg-white/20 transition">Zertifizierungen & Schulungen</button>
+<button onclick="setQualTab('skills')" id="qtab-skills" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-neutral-300 hover:bg-white/20 transition">EDV- & Technologie-Stack</button>
+</div>
+
+<div class="grid lg:grid-cols-12 gap-8">
+<div id="qual-certs-box" class="lg:col-span-7 bg-[#161618] border border-neutral-800 rounded-3xl p-6 sm:p-8">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-neutral-800">
+<h3 id="ui-certs-heading" class="text-xl font-extrabold text-white flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#D61F26]"></span>
+<span>Zertifizierungen & Weiterbildungen</span>
+</h3>
+<span class="text-xs font-bold text-neutral-400 bg-neutral-900 px-3 py-1 rounded-lg border border-neutral-800">Fachkompetenzen</span>
+</div>
+<div id="certifications-list" data-prerendered="1" class="space-y-3 max-h-[580px] overflow-y-auto pr-2">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">ITIL 4 (Serview)</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">IT Service Management</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Microsoft Intune Fundamentals</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Endpoint &amp; Cloud</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Microsoft Azure Fundamentals</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Cloud Infrastructure</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">DATEV Basis Schulung</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Kanzlei-IT</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">DATEV DMS Einrichtung – Grundstrukturen (Modul 1)</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">DATEV DMS</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">DATEV DMS Einrichtung – generelle Einstellungen (Modul 2)</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">DATEV DMS</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">DATEV-Thementag Rechnungswesen: digitale Prozesse im Unternehmen</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">DATEV</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">DATEV Unternehmen online – Einrichtung und technische Umsetzung</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">DATEV</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Einstieg in die Rechteverwaltung – Rechte erfolgreich verwalten</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Security &amp; IAM</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Microsoft 365 für Kanzleien</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">M365</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">IPv6 (WBT Akademie)</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Netzwerk</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Veeam Backup &amp; Replication</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Backup &amp; Recovery</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Microsoft 365 Fundamentals</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">M365</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">ITIL Foundation</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">ITSM</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">VMware vSphere ESXi and vCenter Administration</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Virtualisierung</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Jira Ticket System</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Service Desk</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Windows Server 2016 Administration</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Server</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Active Directory &amp; Group Policy Lab</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Windows Domain</span>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">Zertifiziert</span>
+<span class="text-sm font-semibold text-white">Sihot Hotel Management Software (GUBSE AG)</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">Hospitality IT</span>
+</div>
+</div>
+</div>
+
+<div id="qual-skills-box" class="lg:col-span-5 bg-[#161618] border border-neutral-800 rounded-3xl p-6 sm:p-8">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-neutral-800">
+<h3 id="ui-skills-heading" class="text-xl font-extrabold text-white flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#D61F26]"></span>
+<span>Systeme & Fachkenntnisse</span>
+</h3>
+<span id="ui-skills-lang-badge" class="text-xs font-bold text-[#D61F26]">DE & EN Support</span>
+</div>
+<div id="skills-list" data-prerendered="1" class="space-y-3.5 max-h-[580px] overflow-y-auto pr-2">
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Betriebssysteme &amp; Server</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">Windows 10, Windows 11, Windows Server 2016, 2019, 2022</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Cloud &amp; Microsoft 365</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">Microsoft Intune, Microsoft Teams, Office 365, Exchange Server, MS SharePoint, Hyper-V, Azure</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">DATEV &amp; Kanzlei-IT</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">DATEV Installation, DATEV DMS, DATEV Unternehmen online, Rechteverwaltung</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Virtualisierung &amp; System-Tools</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">VMware vSphere ESXi/vCenter, VMware Workstation, VirtualBox, Citrix, Active Directory, PowerShell, DHCP, DNS, Acmeo (N-able), RDM</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Apple Endpoint Management</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">macOS, iOS, iPadOS, Security Policies, Backup &amp; Recovery</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Netzwerk &amp; Firewalls</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">HP, Sophos, Securepoint, UniFi, TP-Link, D-Link, Aruba, Cisco Meraki, IPv6</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Telefonanlagen</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">Swyx, Softphone, Microsoft Teams Telefonie</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Backup &amp; Recovery</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">Veeam Backup &amp; Replication, Acronis, Terra Cloud</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Softwareverteilung &amp; RMM</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">Opsi, NinjaOne, Baramundi</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Ticketsysteme</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">Jira, OTRS, DocBee, ServiceNow, GLPI</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Branchensoftware</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">Sihot Hotel Management Software (GUBSE AG)</div>
+</div>
+
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">Support-Sprachen</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">Deutsch, Englisch &amp; Persisch (IT-Support in allen drei Sprachen durch Niklas)</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 8. PREISE & TARIFE -->
+<!-- ===================================================================== -->
+<section id="pricing" class="py-16 md:py-20 bg-[#F5F5F7] border-b border-neutral-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-xs font-extrabold uppercase tracking-widest text-[#D61F26]">Klare Konditionen</span>
+<h2 id="ui-pricing-title" class="text-3xl sm:text-4xl font-black text-[#0D0D0D] mt-1">Transparente Preise & Tarife</h2>
+<p id="ui-pricing-sub" class="text-sm text-neutral-600 mt-2">Faire und transparente Konditionen für Privat- und Geschäftskunden – vor Ort in Hamburg & Umgebung oder im 15-Minuten-Takt per Fernwartung.</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+<!-- Privatkunden -->
+<div class="bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#0D0D0D] shadow-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-4">
+<span id="ui-price-priv-badge" class="bg-[#0D0D0D] text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Privatkunden</span>
+<span id="ui-price-priv-area" class="text-xs font-bold text-neutral-500">Vor-Ort & Fernwartung</span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span id="price-onsite-private" class="text-4xl font-black text-[#0D0D0D]">59 €</span>
+<span id="ui-price-priv-unit" class="text-sm font-semibold text-neutral-500">/ pauschal / Std.</span>
+</div>
+<p id="ui-price-priv-desc" class="text-sm text-neutral-600 mb-6">Schnelle Hilfe bei PC, Laptop, Mac, Drucker, WLAN, E-Mail & Virenentfernung bei Ihnen zu Hause oder per Fernwartung.</p>
+
+<ul class="space-y-3 text-sm text-neutral-700">
+<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-priv-li1">Vor-Ort-Service (Hamburg & Umgebung) & Fernwartung</span></li>
+<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-priv-li2">Fernwartung: <strong id="price-remote-private" class="text-[#0D0D0D]">14,75 €</strong> / 15 Min.</span></li>
+<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-priv-li3">Inkl. MwSt. · Keine versteckten Abo-Kosten</span></li>
+</ul>
+</div>
+
+<div class="mt-7 pt-5 border-t border-neutral-200 flex flex-col sm:flex-row gap-2.5">
+<a href="tel:+4917632666927" id="ui-priv-cta" class="flex-1 text-center bg-[#0D0D0D] hover:bg-neutral-800 text-white font-bold py-3.5 px-4 rounded-xl transition text-sm">Privat-Support anfordern</a>
+<a href="https://wa.me/4917632666927?text=Hallo%20IMH%20IT%20Man%20Helper%2C%20ich%20ben%C3%B6tige%20Privat-Support." target="_blank" rel="noopener" class="text-center bg-[#F5F5F7] hover:bg-neutral-200 text-[#0D0D0D] font-bold py-3.5 px-4 rounded-xl transition text-sm">WhatsApp</a>
+</div>
+</div>
+
+<!-- Geschäftskunden -->
+<div class="bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#D61F26] shadow-xl flex flex-col justify-between relative">
+<div class="absolute -top-3.5 right-6 bg-[#D61F26] text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+Business
+</div>
+<div>
+<div class="flex items-center justify-between gap-2 mb-4">
+<span id="ui-price-biz-badge" class="bg-[#D61F26]/10 text-[#D61F26] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Geschäftskunden & Kanzleien</span>
+<span id="ui-price-biz-area" class="text-xs font-bold text-neutral-500">Prioritäts-Support</span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span id="price-onsite-business" class="text-4xl font-black text-[#0D0D0D]">79 €</span>
+<span id="ui-price-biz-unit" class="text-sm font-semibold text-neutral-500">/ pauschal / Std.</span>
+</div>
+<p id="ui-price-biz-desc" class="text-sm text-neutral-600 mb-6">Professionelle Betreuung für Unternehmen & Kanzleien: IT-Admin, Windows Server, Microsoft 365, DATEV, Firewall & Backup.</p>
+
+<ul class="space-y-3 text-sm text-neutral-700">
+<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-biz-li1">IT-Admin, Server, Microsoft 365 & DATEV</span></li>
+<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-biz-li2">Fernwartung: <strong id="price-remote-business" class="text-[#D61F26]">19,75 €</strong> / 15 Min.</span></li>
+<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-biz-li3">Priorisierter Support & Netzwerksicherheit (zzgl. MwSt.)</span></li>
+</ul>
+</div>
+
+<div class="mt-7 pt-5 border-t border-neutral-200 flex flex-col sm:flex-row gap-2.5">
+<a href="tel:+4917632666927" id="ui-biz-cta" class="flex-1 text-center bg-[#D61F26] hover:bg-[#B0161C] text-white font-bold py-3.5 px-4 rounded-xl transition shadow-md text-sm">Business-Support anfordern</a>
+<a href="https://wa.me/4917632666927?text=Hallo%20IMH%20IT%20Man%20Helper%2C%20wir%20ben%C3%B6tigen%20Business-Support." target="_blank" rel="noopener" class="text-center bg-[#0D0D0D] hover:bg-neutral-800 text-white font-bold py-3.5 px-4 rounded-xl transition text-sm">WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 9. FAQ & KONTAKT-FORMULAR -->
+<!-- ===================================================================== -->
+<section id="contact" class="py-16 md:py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-12 gap-12">
+
+<!-- Left: FAQs & Standort -->
+<div class="lg:col-span-6 space-y-8">
+<div>
+<span class="text-xs font-extrabold uppercase tracking-widest text-[#D61F26]">Häufige Fragen</span>
+<h2 id="ui-faq-title" class="text-2xl sm:text-3xl font-black text-[#0D0D0D] mt-1">Wissenswertes vorab</h2>
+</div>
+
+<div id="faq-container" data-prerendered="1" class="space-y-3">
+<details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" open>
+<summary class="flex items-center justify-between cursor-pointer font-extrabold text-sm text-[#0D0D0D] list-none">
+<span>Wie schnell bekomme ich Unterstützung bei einem akuten PC-Problem?</span>
+<span class="text-[#D61F26] font-black ml-3">+</span>
+</summary>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Per Fernwartung (HopToDesk, RustDesk, TeamViewer, Microsoft Teams oder AnyDesk) oft noch am selben Tag innerhalb kurzer Zeit. Für Vor-Ort-Einsätze in Hamburg (20097 / 22179) vereinbaren wir kurzfristig einen Termin.</p>
+</details>
+
+<details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" >
+<summary class="flex items-center justify-between cursor-pointer font-extrabold text-sm text-[#0D0D0D] list-none">
+<span>Ist die Fernwartung sicher für meine Daten?</span>
+<span class="text-[#D61F26] font-black ml-3">+</span>
+</summary>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Ja, absolut. Die Verbindung wird Ende-zu-Ende verschlüsselt, Sie sehen jeden Schritt live auf Ihrem Bildschirm und können die Sitzung jederzeit beenden.</p>
+</details>
+
+<details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" >
+<summary class="flex items-center justify-between cursor-pointer font-extrabold text-sm text-[#0D0D0D] list-none">
+<span>Betreuen Sie sowohl Privatpersonen als auch Firmen und Kanzleien?</span>
+<span class="text-[#D61F26] font-black ml-3">+</span>
+</summary>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Ja! Durch über 10 Jahre IT-Erfahrung sowie Zertifizierungen in ITIL 4, DATEV, Microsoft 365 und Intune sowie Praxis mit Sophos-Firewalls betreuen wir Privathaushalte ebenso wie Unternehmen.</p>
+</details>
+
+<details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" >
+<summary class="flex items-center justify-between cursor-pointer font-extrabold text-sm text-[#0D0D0D] list-none">
+<span>Was kostet Computerhilfe in Hamburg?</span>
+<span class="text-[#D61F26] font-black ml-3">+</span>
+</summary>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Privatkunden zahlen 59 € pro Stunde inkl. MwSt., per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde zzgl. MwSt., per Fernwartung 19,75 € je 15 Minuten. Es gibt keine versteckten Kosten.</p>
+</details>
+
+<details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" >
+<summary class="flex items-center justify-between cursor-pointer font-extrabold text-sm text-[#0D0D0D] list-none">
+<span>Welche Programme brauche ich für die Fernwartung?</span>
+<span class="text-[#D61F26] font-black ml-3">+</span>
+</summary>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Sie können HopToDesk, RustDesk, TeamViewer, Microsoft Teams oder AnyDesk nutzen. Laden Sie einfach eines der Programme über die Download-Links auf dieser Seite herunter und geben Sie Niklas Ihre Verbindungs-ID durch.</p>
+</details>
+
+<details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" >
+<summary class="flex items-center justify-between cursor-pointer font-extrabold text-sm text-[#0D0D0D] list-none">
+<span>Helfen Sie auch bei DATEV und Kanzlei-IT?</span>
+<span class="text-[#D61F26] font-black ml-3">+</span>
+</summary>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Ja. Niklas ist in DATEV Basis, DATEV DMS (Modul 1 & 2) und DATEV Unternehmen online geschult und richtet DATEV, Rechteverwaltung und Microsoft 365 für Kanzleien ein.</p>
+</details>
+
+<details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" >
+<summary class="flex items-center justify-between cursor-pointer font-extrabold text-sm text-[#0D0D0D] list-none">
+<span>In welchen Sprachen bieten Sie IT-Support an?</span>
+<span class="text-[#D61F26] font-black ml-3">+</span>
+</summary>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Der IT-Support ist auf Deutsch, Englisch und Persisch (Farsi) möglich.</p>
+</details>
+
+</div>
+
+<div class="bg-[#0D0D0D] text-white p-6 sm:p-7 rounded-3xl border border-neutral-800 space-y-4">
+<h3 id="ui-location-box-title" class="text-lg font-black flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#D61F26]"></span>
+<span>Standort Hamburg & Online-Kanäle</span>
+</h3>
+<p id="contact-full-address" class="text-sm text-neutral-300">IMH IT Man Helper · Sachsenfeld 4, 20097 Hamburg</p>
+<div class="flex flex-wrap gap-2.5 pt-1">
+<a id="contact-maps-btn" href="https://maps.app.goo.gl/uGx91Wq9pyogdf7m7" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white text-[#0D0D0D] hover:bg-neutral-200 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+<i class="fa-solid fa-location-dot text-[#D61F26]"></i>
+<span>Google Maps & Bewertungen</span>
+</a>
+<a id="contact-insta-btn" href="https://www.instagram.com/itmanhelper/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#D61F26] text-white hover:bg-[#B0161C] font-bold text-xs px-4 py-2.5 rounded-xl transition">
+<i class="fa-brands fa-instagram"></i>
+<span>Instagram @itmanhelper</span>
+</a>
+<a id="contact-wa-btn" href="https://wa.me/4917632666927" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-neutral-800 text-white hover:bg-neutral-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-neutral-700 transition">
+<i class="fa-brands fa-whatsapp"></i>
+<span>WhatsApp schreiben</span>
+</a>
+</div>
+</div>
+</div>
+
+<!-- Right: Kontaktformular -->
+<div class="lg:col-span-6">
+<div class="bg-[#F5F5F7] p-7 sm:p-9 rounded-3xl border border-neutral-200 shadow-sm">
+<span class="text-xs font-extrabold uppercase tracking-widest text-[#D61F26]">Direktanfrage</span>
+<h2 id="ui-form-title" class="text-2xl sm:text-3xl font-black text-[#0D0D0D] mt-1">Schnelle Hilfe anfordern</h2>
+<p id="ui-form-sub" class="text-sm text-neutral-600 mt-1 mb-6">Hinterlassen Sie uns kurz Ihr Anliegen – wir melden uns umgehend telefonisch, per WhatsApp oder E-Mail zurück.</p>
+
+<form onsubmit="handleContactSubmit(event)" class="space-y-4">
+<div class="grid sm:grid-cols-2 gap-4">
+<div>
+<label id="ui-lbl-name" class="block text-xs font-bold uppercase text-neutral-700 mb-1.5">Name / Firma *</label>
+<input type="text" id="f-name" required placeholder="Max Mustermann" class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D61F26]">
+</div>
+<div>
+<label id="ui-lbl-phone" class="block text-xs font-bold uppercase text-neutral-700 mb-1.5">Telefon / WhatsApp *</label>
+<input type="tel" id="f-phone" required placeholder="+49 176 ..." class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D61F26]">
+</div>
+</div>
+
+<div class="grid sm:grid-cols-2 gap-4">
+<div>
+<label id="ui-lbl-email" class="block text-xs font-bold uppercase text-neutral-700 mb-1.5">E-Mail-Adresse</label>
+<input type="email" id="f-email" placeholder="name@beispiel.de" class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D61F26]">
+</div>
+<div>
+<label id="ui-lbl-type" class="block text-xs font-bold uppercase text-neutral-700 mb-1.5">Service-Art</label>
+<select id="f-type" class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#D61F26]">
+<option value="Vor-Ort-Service Hamburg">Vor-Ort-Service (Hamburg & Umgebung)</option>
+<option value="Fernwartung">Fernwartung (Deutschlandweit)</option>
+<option value="Business / DATEV / Server">Business / Kanzlei / DATEV / Server</option>
+<option value="Netzwerk / Sicherheit / Backup">Netzwerk / Firewall / Backup</option>
+</select>
+</div>
+</div>
+
+<div>
+<label id="ui-lbl-msg" class="block text-xs font-bold uppercase text-neutral-700 mb-1.5">Wie können wir helfen? *</label>
+<textarea id="f-msg" rows="4" required placeholder="Beschreiben Sie kurz Ihr Problem..." class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D61F26]"></textarea>
+</div>
+
+<div class="flex flex-col sm:flex-row gap-3 pt-2">
+<button type="submit" id="ui-btn-submit" class="flex-1 bg-[#D61F26] hover:bg-[#B0161C] text-white font-bold py-3.5 px-6 rounded-xl transition shadow-md text-sm">Anfrage absenden</button>
+<button type="button" onclick="sendFormViaWhatsApp()" id="ui-btn-submit-wa" class="bg-[#0D0D0D] hover:bg-neutral-800 text-white font-bold py-3.5 px-5 rounded-xl transition text-sm">Direkt als WhatsApp senden</button>
+</div>
+</form>
+
+<div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold"></div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 10. FOOTER MIT INTEGRIERTEM SVG-LOGO -->
+<!-- ===================================================================== -->
+<footer class="bg-[#0D0D0D] text-neutral-400 border-t border-neutral-800 pt-14 pb-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-neutral-800">
+
+<!-- Brand Info mit integriertem Logo -->
+<div class="space-y-4">
+<div class="flex flex-col items-start gap-3">
+<div class="w-16 h-16 rounded-full bg-[#F2F2F2] border-2 border-[#D61F26]/50 flex items-center justify-center overflow-hidden shadow-md">
+<img src="data:image/webp;base64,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" alt="IMH IT Man Helper Logo" width="96" height="96" class="w-full h-full object-contain p-0.5" decoding="async">
+</div>
+<div class="text-white font-black text-lg leading-tight">IMH <span class="text-[#D61F26]">IT Man</span> Helper</div>
+</div>
+<p id="ui-footer-desc" class="text-xs leading-relaxed text-neutral-400">
+Professionelle Computerhilfe & IT-Dienstleistungen mit über 10 Jahren Erfahrung. Vor Ort in Hamburg & Umgebung sowie deutschlandweite Fernwartung.
+</p>
+</div>
+
+<div class="space-y-2.5 text-xs">
+<h4 class="text-white font-extrabold uppercase tracking-wider text-sm mb-3">Kontakt</h4>
+<div><strong class="text-white">Telefon / WhatsApp:</strong> <a id="footer-phone" href="tel:+4917632666927" class="hover:text-white">+49 176 32666927</a></div>
+<div><strong class="text-white">E-Mail:</strong> <a id="footer-email" href="mailto:info@itmanhelper.com" class="hover:text-white underline">info@itmanhelper.com</a></div>
+<div><strong class="text-white">Adresse:</strong> <a id="footer-address" href="https://maps.app.goo.gl/uGx91Wq9pyogdf7m7" target="_blank" rel="noopener" class="hover:text-white underline">Sachsenfeld 4, 20097 Hamburg</a></div>
+</div>
+
+<div class="space-y-2.5 text-xs">
+<h4 class="text-white font-extrabold uppercase tracking-wider text-sm mb-3">Fernwartung & Kanäle</h4>
+<div><a href="https://hoptodesk.com/" target="_blank" rel="noopener" class="hover:text-[#D61F26] transition">HopToDesk Download ↗</a></div>
+<div><a href="https://rustdesk.com/" target="_blank" rel="noopener" class="hover:text-[#D61F26] transition">RustDesk Download ↗</a></div>
+<div><a href="https://www.teamviewer.com/de/download/" target="_blank" rel="noopener" class="hover:text-[#D61F26] transition">TeamViewer Download ↗</a></div>
+<div><a href="https://www.microsoft.com/de-de/microsoft-teams/download-app" target="_blank" rel="noopener" class="hover:text-[#D61F26] transition">Microsoft Teams Download ↗</a></div>
+<div><a href="https://anydesk.com/de/downloads" target="_blank" rel="noopener" class="hover:text-[#D61F26] transition">AnyDesk Download ↗</a></div>
+</div>
+
+<div class="space-y-2.5 text-xs">
+<h4 class="text-white font-extrabold uppercase tracking-wider text-sm mb-3">Rechtliches & Social</h4>
+<div><a id="footer-maps" href="https://maps.app.goo.gl/uGx91Wq9pyogdf7m7" target="_blank" rel="noopener" class="hover:text-[#D61F26] transition">Google Bewertungen ↗</a></div>
+<div><a id="footer-insta" href="https://www.instagram.com/itmanhelper/" target="_blank" rel="noopener" class="hover:text-[#D61F26] transition">Instagram (@itmanhelper) ↗</a></div>
+<div><a href="/impressum" class="hover:text-white transition">Impressum</a></div>
+<div><a href="/datenschutz" class="hover:text-white transition">Datenschutzerklärung</a></div>
+</div>
+</div>
+
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+<div>© IMH IT Man Helper · Inh. Niklas . Alle Rechte vorbehalten.</div>
+<div>Hamburg & Bundesweit</div>
+</div>
+</div>
+</footer>
+
+<!-- ===================================================================== -->
+<!-- 11. FLOATING WHATSAPP & MOBILE BAR -->
+<!-- ===================================================================== -->
+<a id="floating-wa-btn" href="https://wa.me/4917632666927" target="_blank" rel="noopener" aria-label="WhatsApp Chat" class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 bg-[#0D0D0D] hover:bg-[#D61F26] text-white border border-neutral-700 font-bold text-xs px-4 py-3.5 rounded-full shadow-2xl transition">
+<i class="fa-brands fa-whatsapp text-base text-[#D61F26]"></i>
+<span>WhatsApp Hilfe</span>
+</a>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0D0D0D] border-t border-neutral-800 px-3 py-2.5 grid grid-cols-2 gap-2.5 shadow-2xl">
+<a id="mobile-sticky-call" href="tel:+4917632666927" class="flex items-center justify-center gap-2 bg-[#D61F26] text-white font-bold text-xs py-3 rounded-xl">
+<i class="fa-solid fa-phone"></i> <span>Anrufen</span>
+</a>
+<a id="mobile-sticky-wa" href="https://wa.me/4917632666927" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-white text-[#0D0D0D] font-bold text-xs py-3 rounded-xl">
+<i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+</a>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 12. MODALS & SCRIPTS -->
+<!-- ===================================================================== -->
+<div id="region-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-neutral-200 max-h-[85vh] overflow-y-auto">
+<div class="flex items-center justify-between pb-4 border-b border-neutral-200">
+<div>
+<span class="text-xs font-extrabold uppercase text-[#D61F26]">Einsatzgebiete</span>
+<h3 class="text-xl font-black text-[#0D0D0D]">Service-Region auswählen</h3>
+</div>
+<button onclick="closeRegionModal()" class="p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-[#0D0D0D] font-bold">✕</button>
+</div>
+<div id="region-modal-list" class="grid sm:grid-cols-2 gap-3 mt-5"></div>
+</div>
+</div>
+
+<script>
+const SITE_CONFIG = {
+lang: 'de',
+brandName: 'IMH IT Man Helper',
+phoneDisplay: '+49 176 32666927',
+whatsappNumber: '4917632666927',
+email: 'info@itmanhelper.com',
+address: 'Sachsenfeld 4, 20097 Hamburg',
+heroTitleDe: 'Schnelle <span class="text-[#D61F26]">Computerhilfe</span> & IT-Support – Vor Ort in Hamburg & per Fernwartung',
+heroTitleEn: 'Fast <span class="text-[#D61F26]">Computer Help</span> & IT Support – On-Site in Hamburg & Remote Worldwide',
+regions: [
+{ name: 'Hamburg (20097 / 22179 – Sachsenfeld 4 & Stadtgebiet)', typeDe: 'Vor-Ort-Service & Fernwartung verfügbar', typeEn: 'On-Site Service & Remote Support available' },
+{ name: 'Norderstedt & Hamburg-Nord', typeDe: 'Vor-Ort-Service & Fernwartung verfügbar', typeEn: 'On-Site Service & Remote Support available' },
+{ name: 'Lüneburg & Winsen (Luhe)', typeDe: 'Vor-Ort-Service nach Vereinbarung & Fernwartung', typeEn: 'Scheduled On-Site & Remote Support available' },
+{ name: 'Deutschlandweit (Berlin, München, Frankfurt, Köln, Stuttgart)', typeDe: 'Sofort-Fernwartung verfügbar', typeEn: 'Instant Remote Support available' }
+],
+services: [
+{ icon: '💻', titleDe: 'PC- & Mac-Hilfe vor Ort & Remote', titleEn: 'PC & Mac Help On-Site & Remote', descDe: 'Fehlerbehebung für Windows 10/11 und macOS, Einrichtung neuer Geräte, Systemoptimierung und Treiber-Support.', descEn: 'Troubleshooting for Windows 10/11 and macOS, new device setup, system optimization, and driver support.' },
+{ icon: '📞', titleDe: 'Microsoft 365, Exchange, Teams & Telefonie', titleEn: 'Microsoft 365, Exchange, Teams & VoIP', descDe: 'Einrichtung und Betreuung von Office 365, Exchange Server, MS SharePoint, Swyx, Softphone & Microsoft Teams Telefonie.', descEn: 'Setup and administration of Office 365, Exchange Server, MS SharePoint, Swyx, softphones & Microsoft Teams telephony.' },
+{ icon: '🏢', titleDe: 'DATEV Einrichtung & Kanzlei-IT', titleEn: 'DATEV Setup & Office IT', descDe: 'DATEV Basis, DATEV DMS (Modul 1 & 2), DATEV Unternehmen online, Rechteverwaltung sowie Microsoft 365 für Kanzleien.', descEn: 'DATEV Basis, DATEV DMS (Module 1 & 2), DATEV Unternehmen online, permissions management, and M365 for offices.' },
+{ icon: '🌐', titleDe: 'Netzwerk, WLAN & Firewalls', titleEn: 'Network, Wi-Fi & Firewalls', descDe: 'Administration von Sophos, Securepoint, UniFi, Cisco Meraki, Aruba, HP, TP-Link, D-Link, VPN und IPv6-Netzwerken.', descEn: 'Administration of Sophos, Securepoint, UniFi, Cisco Meraki, Aruba, HP, TP-Link, D-Link, VPN, and IPv6 networks.' },
+{ icon: '🖥️', titleDe: 'Windows Server, AD & Virtualisierung', titleEn: 'Windows Server, AD & Virtualization', descDe: 'Windows Server 2016/2019/2022, Active Directory, Gruppenrichtlinien (GPO), Hyper-V, VMware vSphere ESXi/vCenter & Citrix.', descEn: 'Windows Server 2016/2019/2022, Active Directory, Group Policy (GPO), Hyper-V, VMware vSphere ESXi/vCenter & Citrix.' },
+{ icon: '💾', titleDe: 'Datensicherung, Backup & Recovery', titleEn: 'Data Backup & Recovery', descDe: 'Zuverlässige Backup- und Wiederherstellungskonzepte mit Veeam Backup & Replication, Acronis und Terra Cloud.', descEn: 'Reliable backup and recovery strategies with Veeam Backup & Replication, Acronis, and Terra Cloud.' },
+{ icon: '📲', titleDe: 'Endpoint Management & Rollout', titleEn: 'Endpoint Management & Deployment', descDe: 'Zentrale Geräteverwaltung und Softwareverteilung mit Microsoft Intune, Apple (macOS/iOS/iPadOS), Opsi, NinjaOne, Baramundi & RDM.', descEn: 'Central device management and software deployment with Microsoft Intune, Apple (macOS/iOS/iPadOS), Opsi, NinjaOne, Baramundi & RDM.' },
+{ icon: '🛡️', titleDe: 'Smartphone-Hilfe & IT-Sicherheit', titleEn: 'Smartphone Help & IT Security', descDe: 'Einrichtung von iPhone, iPad & Android, Kontoumzug, Sicherheitsrichtlinien, Virenentfernung und Systemhärtung.', descEn: 'Setup of iPhone, iPad & Android, account migration, security policies, malware removal, and system hardening.' }
+],
+certifications: [
+{ date: 'Zertifiziert', title: 'ITIL 4 (Serview)', tag: 'IT Service Management' },
+{ date: 'Zertifiziert', title: 'Microsoft Intune Fundamentals', tag: 'Endpoint & Cloud' },
+{ date: 'Zertifiziert', title: 'Microsoft Azure Fundamentals', tag: 'Cloud Infrastructure' },
+{ date: 'Zertifiziert', title: 'DATEV Basis Schulung', tag: 'Kanzlei-IT' },
+{ date: 'Zertifiziert', title: 'DATEV DMS Einrichtung – Grundstrukturen (Modul 1)', tag: 'DATEV DMS' },
+{ date: 'Zertifiziert', title: 'DATEV DMS Einrichtung – generelle Einstellungen (Modul 2)', tag: 'DATEV DMS' },
+{ date: 'Zertifiziert', title: 'DATEV-Thementag Rechnungswesen: digitale Prozesse im Unternehmen', tag: 'DATEV' },
+{ date: 'Zertifiziert', title: 'DATEV Unternehmen online – Einrichtung und technische Umsetzung', tag: 'DATEV' },
+{ date: 'Zertifiziert', title: 'Einstieg in die Rechteverwaltung – Rechte erfolgreich verwalten', tag: 'Security & IAM' },
+{ date: 'Zertifiziert', title: 'Microsoft 365 für Kanzleien', tag: 'M365' },
+{ date: 'Zertifiziert', title: 'IPv6 (WBT Akademie)', tag: 'Netzwerk' },
+{ date: 'Zertifiziert', title: 'Veeam Backup & Replication', tag: 'Backup & Recovery' },
+{ date: 'Zertifiziert', title: 'Microsoft 365 Fundamentals', tag: 'M365' },
+{ date: 'Zertifiziert', title: 'ITIL Foundation', tag: 'ITSM' },
+{ date: 'Zertifiziert', title: 'VMware vSphere ESXi and vCenter Administration', tag: 'Virtualisierung' },
+{ date: 'Zertifiziert', title: 'Jira Ticket System', tag: 'Service Desk' },
+{ date: 'Zertifiziert', title: 'Windows Server 2016 Administration', tag: 'Server' },
+{ date: 'Zertifiziert', title: 'Active Directory & Group Policy Lab', tag: 'Windows Domain' },
+{ date: 'Zertifiziert', title: 'Sihot Hotel Management Software (GUBSE AG)', tag: 'Hospitality IT' }
+],
+skills: [
+{ catDe: 'Betriebssysteme & Server', catEn: 'Operating Systems & Servers', items: 'Windows 10, Windows 11, Windows Server 2016, 2019, 2022' },
+{ catDe: 'Cloud & Microsoft 365', catEn: 'Cloud & Microsoft 365', items: 'Microsoft Intune, Microsoft Teams, Office 365, Exchange Server, MS SharePoint, Hyper-V, Azure' },
+{ catDe: 'DATEV & Kanzlei-IT', catEn: 'DATEV & Office IT', items: 'DATEV Installation, DATEV DMS, DATEV Unternehmen online, Rechteverwaltung' },
+{ catDe: 'Virtualisierung & System-Tools', catEn: 'Virtualization & System Tools', items: 'VMware vSphere ESXi/vCenter, VMware Workstation, VirtualBox, Citrix, Active Directory, PowerShell, DHCP, DNS, Acmeo (N-able), RDM' },
+{ catDe: 'Apple Endpoint Management', catEn: 'Apple Endpoint Management', items: 'macOS, iOS, iPadOS, Security Policies, Backup & Recovery' },
+{ catDe: 'Netzwerk & Firewalls', catEn: 'Network & Firewalls', items: 'HP, Sophos, Securepoint, UniFi, TP-Link, D-Link, Aruba, Cisco Meraki, IPv6' },
+{ catDe: 'Telefonanlagen', catEn: 'Telephony Systems', items: 'Swyx, Softphone, Microsoft Teams Telefonie' },
+{ catDe: 'Backup & Recovery', catEn: 'Backup & Recovery', items: 'Veeam Backup & Replication, Acronis, Terra Cloud' },
+{ catDe: 'Softwareverteilung & RMM', catEn: 'Software Deployment & RMM', items: 'Opsi, NinjaOne, Baramundi' },
+{ catDe: 'Ticketsysteme', catEn: 'Ticketing Systems', items: 'Jira, OTRS, DocBee, ServiceNow, GLPI' },
+{ catDe: 'Branchensoftware', catEn: 'Industry Software', items: 'Sihot Hotel Management Software (GUBSE AG)' },
+{ catDe: 'Support-Sprachen', catEn: 'Support Languages', items: 'Deutsch, Englisch & Persisch (IT-Support in allen drei Sprachen durch Niklas)' }
+],
+faqs: [
+{ qDe: 'Wie schnell bekomme ich Unterstützung bei einem akuten PC-Problem?', qEn: 'How quickly can I get help with an urgent computer issue?', aDe: 'Per Fernwartung (HopToDesk, RustDesk, TeamViewer, Microsoft Teams oder AnyDesk) oft noch am selben Tag innerhalb kurzer Zeit. Für Vor-Ort-Einsätze in Hamburg (20097 / 22179) vereinbaren wir kurzfristig einen Termin.', aEn: 'Via remote support often on the very same day. For on-site visits in Hamburg we schedule a prompt appointment.' },
+{ qDe: 'Ist die Fernwartung sicher für meine Daten?', qEn: 'Is remote support safe for my personal or company data?', aDe: 'Ja, absolut. Die Verbindung wird Ende-zu-Ende verschlüsselt, Sie sehen jeden Schritt live auf Ihrem Bildschirm und können die Sitzung jederzeit beenden.', aEn: 'Yes, completely. The connection is end-to-end encrypted and you watch every step live.' },
+{ qDe: 'Betreuen Sie sowohl Privatpersonen als auch Firmen und Kanzleien?', qEn: 'Do you support both private individuals and businesses/offices?', aDe: 'Ja! Durch über 10 Jahre IT-Erfahrung sowie Zertifizierungen in ITIL 4, DATEV, Microsoft 365 und Intune sowie Praxis mit Sophos-Firewalls betreuen wir Privathaushalte ebenso wie Unternehmen.', aEn: 'Yes! With over 10 years of IT experience and certifications in ITIL 4, DATEV, M365 and Intune plus hands-on Sophos firewall experience, we support private homes and businesses.' },
+{ qDe: 'Was kostet Computerhilfe in Hamburg?', qEn: 'How much does computer help in Hamburg cost?', aDe: 'Privatkunden zahlen 59 € pro Stunde inkl. MwSt., per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde zzgl. MwSt., per Fernwartung 19,75 € je 15 Minuten. Es gibt keine versteckten Kosten.', aEn: 'Private customers pay €59 per hour incl. VAT, or €14.75 per 15 minutes for remote support. Businesses and law/tax offices pay €79 per hour plus VAT, or €19.75 per 15 minutes remotely. No hidden costs.' },
+{ qDe: 'Welche Programme brauche ich für die Fernwartung?', qEn: 'Which software do I need for remote support?', aDe: 'Sie können HopToDesk, RustDesk, TeamViewer, Microsoft Teams oder AnyDesk nutzen. Laden Sie einfach eines der Programme über die Download-Links auf dieser Seite herunter und geben Sie Niklas Ihre Verbindungs-ID durch.', aEn: 'You can use HopToDesk, RustDesk, TeamViewer, Microsoft Teams or AnyDesk. Just download one of them via the links on this page and give Niklas your connection ID.' },
+{ qDe: 'Helfen Sie auch bei DATEV und Kanzlei-IT?', qEn: 'Do you also help with DATEV and law/tax office IT?', aDe: 'Ja. Niklas ist in DATEV Basis, DATEV DMS (Modul 1 & 2) und DATEV Unternehmen online geschult und richtet DATEV, Rechteverwaltung und Microsoft 365 für Kanzleien ein.', aEn: 'Yes. Niklas is trained in DATEV Basis, DATEV DMS (modules 1 & 2) and DATEV Unternehmen online and sets up DATEV, permissions and Microsoft 365 for offices.' },
+{ qDe: 'In welchen Sprachen bieten Sie IT-Support an?', qEn: 'In which languages do you offer IT support?', aDe: 'Der IT-Support ist auf Deutsch, Englisch und Persisch (Farsi) möglich.', aEn: 'IT support is available in German, English and Persian (Farsi).' }
+]
+};
+
+const I18N = {
+de: {
+topbarBadge: 'Über 10 Jahre IT-Erfahrung · Vor Ort in Hamburg & Fernwartung deutschlandweit',
+topbarDl: 'Fernwartung:',
+brandSub: 'IT-Service & Computerhilfe',
+navHome: 'Startseite',
+navApps: 'Fernwartungs-Apps',
+navServices: 'Leistungen',
+navQual: 'Zertifizierungen',
+navPrices: 'Preise',
+navLocations: 'Standorte',
+navContact: 'Kontakt',
+headerCta: 'Jetzt anrufen',
+heroPill: 'Über 10 Jahre IT-Erfahrung · ITIL 4 & Microsoft zertifiziert',
+heroSub: 'Kompetente Hilfe bei PC, Mac, Windows Server, DATEV, Netzwerk, WLAN, Virenentfernung und Datensicherung. Transparente Preise und schnelle Lösungen.',
+regionLabel: 'Service-Region oder PLZ wählen (Vor-Ort-Service oder Fernwartung)',
+regionPlaceholder: 'z. B. 20097 / 22179 Hamburg, Norderstedt, Lüneburg...',
+regionBtn: 'Alle Regionen',
+regionPriceLink: 'Zu den Preisen →',
+stat1: 'IT-Erfahrung',
+stat2: 'Zertifizierungen',
+stat3: 'Mehrsprachiger Support',
+cardBadge: 'Direkt-Hilfe & Notdienst',
+cardSub: 'Ihr persönlicher IT-Techniker Niklas in Hamburg & Remote',
+cardStatus: 'Mo–Sa & nach Vereinbarung erreichbar',
+btnCallLabel: 'Sofort anrufen',
+btnWaLabel: 'WhatsApp Chat & Foto senden',
+appsTitle: 'Sofortige Fernwartung starten',
+appsSub: 'Wählen Sie Ihr bevorzugtes Tool für den Remote-Support:',
+stepsTitle: 'So funktioniert IMH IT Man Helper',
+step1Title: 'Problem schildern',
+step1Desc: 'Rufen Sie Niklas an oder schreiben Sie per WhatsApp.',
+step2Title: 'Schnelle Lösung (Vor Ort / Remote)',
+step2Desc: 'Per verschlüsselter Fernwartung oder direkt bei Ihnen vor Ort.',
+step3Title: 'Faire Abrechnung & Sicherheit',
+step3Desc: 'Transparente Stundensätze ohne versteckte Kosten.',
+servicesTitle: 'Unsere IT-Leistungen',
+servicesSub: 'Vom privaten PC bis zur Kanzlei- & Unternehmens-IT.',
+qualTitle: 'Zertifizierungen & IT-Qualifikationen',
+qualSub: 'Kontinuierliche Weiterbildung in ITIL 4, Microsoft Cloud, DATEV und Netzwerken.',
+certsHeading: 'Zertifizierungen & Weiterbildungen',
+skillsHeading: 'Systeme & Fachkenntnisse',
+skillsLangBadge: 'DE, EN & FA Support',
+pricingTitle: 'Transparente Preise & Tarife',
+pricingSub: 'Faire Konditionen für Privat- und Geschäftskunden.',
+privBadge: 'Privatkunden',
+privArea: 'Vor-Ort & Fernwartung',
+privUnit: '/ pauschal / Std.',
+privDesc: 'Schnelle Hilfe bei PC, Laptop, Mac, Drucker, WLAN & E-Mail.',
+privLi1: 'Vor-Ort-Service (Hamburg & Umgebung) & Fernwartung',
+privLi2: 'Fernwartung: <strong class="text-[#0D0D0D]">14,75 €</strong> / 15 Min.',
+privLi3: 'Inkl. MwSt. · Keine versteckten Kosten',
+privCta: 'Privat-Support anfordern',
+bizBadge: 'Geschäftskunden & Kanzleien',
+bizArea: 'Prioritäts-Support',
+bizUnit: '/ pauschal / Std.',
+bizDesc: 'Professionelle Betreuung für Unternehmen & Kanzleien durch Niklas.',
+bizLi1: 'IT-Admin, Server, Microsoft 365 & DATEV',
+bizLi2: 'Fernwartung: <strong class="text-[#D61F26]">19,75 €</strong> / 15 Min.',
+bizLi3: 'Priorisierter Support (zzgl. MwSt.)',
+bizCta: 'Business-Support anfordern',
+faqTitle: 'Wissenswertes vorab',
+formTitle: 'Schnelle Hilfe anfordern',
+formSub: 'Hinterlassen Sie Niklas kurz Ihr Anliegen – wir melden uns umgehend zurück.',
+btnSubmit: 'Anfrage absenden',
+btnSubmitWa: 'Direkt als WhatsApp senden'
+},
+en: {
+topbarBadge: 'Over 10 Years of IT Experience · On-Site in Hamburg & Remote Support',
+topbarDl: 'Remote Apps:',
+brandSub: 'IT Service & Computer Support',
+navHome: 'Home',
+navApps: 'Remote Apps',
+navServices: 'Services',
+navQual: 'Certifications',
+navPrices: 'Pricing',
+navLocations: 'Locations',
+navContact: 'Contact',
+headerCta: 'Call Now',
+heroPill: 'Over 10 Years of IT Experience · ITIL 4 & Microsoft Certified',
+heroSub: 'Reliable IT support for PC, Mac, Windows Server, DATEV, networks, and backup.',
+regionLabel: 'Select service region or ZIP code',
+regionPlaceholder: 'e.g. 20097 / 22179 Hamburg, Norderstedt...',
+regionBtn: 'All Regions',
+regionPriceLink: 'View Pricing →',
+stat1: 'IT Experience',
+stat2: 'Certifications',
+stat3: 'Multilingual Support',
+cardBadge: 'Direct Help & Emergency',
+cardSub: 'Your personal IT engineer Niklas in Hamburg & Remote',
+cardStatus: 'Available Mon–Sat',
+btnCallLabel: 'Call immediately',
+btnWaLabel: 'WhatsApp Chat & Send Photo',
+appsTitle: 'Start Instant Remote Support',
+appsSub: 'Choose your preferred remote support tool:',
+stepsTitle: 'How IMH IT Man Helper Works',
+step1Title: 'Describe Your Issue',
+step1Desc: 'Call Niklas or send a WhatsApp message.',
+step2Title: 'Fast Solution (On-Site / Remote)',
+step2Desc: 'Via encrypted remote support or directly on-site.',
+step3Title: 'Fair Billing',
+step3Desc: 'Transparent hourly rates without hidden fees.',
+servicesTitle: 'Our IT Services',
+servicesSub: 'From personal computers to business & office IT.',
+qualTitle: 'Certifications & IT Qualifications',
+qualSub: 'Continuous certified training in ITIL 4, Microsoft Cloud, and DATEV.',
+certsHeading: 'Certifications & Training',
+skillsHeading: 'Systems & Technical Stack',
+skillsLangBadge: 'DE, EN & FA Support',
+pricingTitle: 'Transparent Pricing & Plans',
+pricingSub: 'Fair conditions for home and business clients.',
+privBadge: 'Private Clients',
+privArea: 'On-Site & Remote Support',
+privUnit: '/ flat / hr',
+privDesc: 'Fast help for PC, laptop, Mac, printers, Wi-Fi & email.',
+privLi1: 'On-site service & remote support',
+privLi2: 'Remote support: <strong class="text-[#0D0D0D]">14.75 €</strong> / 15 min.',
+privLi3: 'Incl. VAT · No hidden fees',
+privCta: 'Request Home Support',
+bizBadge: 'Business & Offices',
+bizArea: 'Priority Support',
+bizUnit: '/ flat / hr',
+bizDesc: 'Professional IT management for companies & offices by Niklas.',
+bizLi1: 'IT Admin, Server, Microsoft 365 & DATEV',
+bizLi2: 'Remote support: <strong class="text-[#D61F26]">19.75 €</strong> / 15 min.',
+bizLi3: 'Priority support (excl. VAT)',
+bizCta: 'Request Business Support',
+faqTitle: 'Frequently Asked Questions',
+formTitle: 'Request Fast Support',
+formSub: 'Briefly describe your issue to Niklas – we will get back to you promptly.',
+btnSubmit: 'Send Request',
+btnSubmitWa: 'Send directly via WhatsApp'
+}
+};
+
+function renderAll() {
+const lang = SITE_CONFIG.lang;
+const t = I18N[lang];
+
+document.getElementById('btn-lang-de').className = lang === 'de' ? 'px-2.5 py-1 text-xs font-bold rounded-md transition bg-[#0D0D0D] text-white shadow-sm' : 'px-2.5 py-1 text-xs font-bold rounded-md transition text-neutral-700 hover:text-black';
+document.getElementById('btn-lang-en').className = lang === 'en' ? 'px-2.5 py-1 text-xs font-bold rounded-md transition bg-[#0D0D0D] text-white shadow-sm' : 'px-2.5 py-1 text-xs font-bold rounded-md transition text-neutral-700 hover:text-black';
+
+document.getElementById('ui-topbar-badge').textContent = t.topbarBadge;
+document.getElementById('ui-topbar-dl-label').textContent = t.topbarDl;
+document.getElementById('ui-brand-sub').textContent = t.brandSub;
+document.getElementById('nav-home').textContent = t.navHome;
+document.getElementById('nav-apps').textContent = t.navApps;
+document.getElementById('nav-services').textContent = t.navServices;
+document.getElementById('nav-qual').textContent = t.navQual;
+document.getElementById('nav-prices').textContent = t.navPrices;
+document.getElementById('nav-locations').querySelector('span').textContent = t.navLocations;
+document.getElementById('nav-contact').textContent = t.navContact;
+document.getElementById('ui-header-cta').textContent = t.headerCta;
+
+document.getElementById('ui-hero-pill').textContent = t.heroPill;
+document.getElementById('ui-hero-title').innerHTML = lang === 'de' ? SITE_CONFIG.heroTitleDe : SITE_CONFIG.heroTitleEn;
+document.getElementById('ui-hero-subtitle').textContent = t.heroSub;
+document.getElementById('ui-region-label').textContent = t.regionLabel;
+document.getElementById('region-search-input').placeholder = t.regionPlaceholder;
+document.getElementById('ui-region-btn').textContent = t.regionBtn;
+document.getElementById('ui-region-price-link').textContent = t.regionPriceLink;
+
+document.getElementById('ui-stat-1').textContent = t.stat1;
+document.getElementById('ui-stat-count').textContent = SITE_CONFIG.certifications.length;
+document.getElementById('ui-stat-2').textContent = t.stat2;
+document.getElementById('ui-stat-3').textContent = t.stat3;
+
+document.getElementById('ui-card-badge').textContent = t.cardBadge;
+document.getElementById('ui-card-sub').textContent = t.cardSub;
+document.getElementById('ui-card-status').textContent = t.cardStatus;
+document.getElementById('ui-btn-call-label').textContent = t.btnCallLabel;
+document.getElementById('ui-btn-wa-label').textContent = t.btnWaLabel;
+
+document.getElementById('ui-apps-title').textContent = t.appsTitle;
+document.getElementById('ui-apps-sub').textContent = t.appsSub;
+
+document.getElementById('ui-steps-title').textContent = t.stepsTitle;
+document.getElementById('ui-step1-title').textContent = t.step1Title;
+document.getElementById('ui-step1-desc').textContent = t.step1Desc;
+document.getElementById('ui-step2-title').textContent = t.step2Title;
+document.getElementById('ui-step2-desc').textContent = t.step2Desc;
+document.getElementById('ui-step3-title').textContent = t.step3Title;
+document.getElementById('ui-step3-desc').textContent = t.step3Desc;
+
+document.getElementById('ui-services-title').textContent = t.servicesTitle;
+document.getElementById('ui-services-sub').textContent = t.servicesSub;
+
+document.getElementById('ui-qual-title').textContent = t.qualTitle;
+document.getElementById('ui-qual-sub').textContent = t.qualSub;
+document.getElementById('ui-certs-heading').querySelector('span:last-child').textContent = t.certsHeading;
+document.getElementById('ui-skills-heading').querySelector('span:last-child').textContent = t.skillsHeading;
+document.getElementById('ui-skills-lang-badge').textContent = t.skillsLangBadge;
+
+document.getElementById('ui-pricing-title').textContent = t.pricingTitle;
+document.getElementById('ui-pricing-sub').textContent = t.pricingSub;
+document.getElementById('ui-price-priv-badge').textContent = t.privBadge;
+document.getElementById('ui-price-priv-area').textContent = t.privArea;
+document.getElementById('ui-price-priv-unit').textContent = t.privUnit;
+document.getElementById('ui-price-priv-desc').textContent = t.privDesc;
+document.getElementById('ui-priv-li1').textContent = t.privLi1;
+document.getElementById('ui-priv-li2').innerHTML = t.privLi2;
+document.getElementById('ui-priv-li3').textContent = t.privLi3;
+document.getElementById('ui-priv-cta').textContent = t.privCta;
+
+document.getElementById('ui-price-biz-badge').textContent = t.bizBadge;
+document.getElementById('ui-price-biz-area').textContent = t.bizArea;
+document.getElementById('ui-price-biz-unit').textContent = t.bizUnit;
+document.getElementById('ui-price-biz-desc').textContent = t.bizDesc;
+document.getElementById('ui-biz-li1').textContent = t.bizLi1;
+document.getElementById('ui-biz-li2').innerHTML = t.bizLi2;
+document.getElementById('ui-biz-li3').textContent = t.bizLi3;
+document.getElementById('ui-biz-cta').textContent = t.bizCta;
+
+document.getElementById('ui-faq-title').textContent = t.faqTitle;
+document.getElementById('ui-form-title').textContent = t.formTitle;
+document.getElementById('ui-form-sub').textContent = t.formSub;
+document.getElementById('ui-btn-submit').textContent = t.btnSubmit;
+document.getElementById('ui-btn-submit-wa').textContent = t.btnSubmitWa;
+
+renderServices();
+renderCertifications();
+renderSkills();
+renderFAQs();
+renderRegionModalList();
+}
+
+function renderServices() {
+const lang = SITE_CONFIG.lang;
+const grid = document.getElementById('services-grid');
+grid.innerHTML = SITE_CONFIG.services.map(s => `
+<div class="group bg-white hover:bg-[#0D0D0D] border border-neutral-200 hover:border-[#0D0D0D] rounded-2xl p-6 transition duration-200 shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-[#F5F5F7] group-hover:bg-[#D61F26] flex items-center justify-center text-2xl mb-4 transition">${s.icon}</div>
+<h3 class="text-base font-extrabold text-[#0D0D0D] group-hover:text-white mb-2 transition">${lang === 'de' ? s.titleDe : s.titleEn}</h3>
+<p class="text-xs sm:text-sm text-neutral-600 group-hover:text-neutral-300 leading-relaxed transition">${lang === 'de' ? s.descDe : s.descEn}</p>
+</div>
+`).join('');
+}
+
+function renderCertifications() {
+const list = document.getElementById('certifications-list');
+list.innerHTML = SITE_CONFIG.certifications.map(c => `
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800 hover:border-[#D61F26]/60 transition">
+<div class="flex items-start sm:items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-[#D61F26]/15 text-[#D61F26] font-mono text-xs font-bold shrink-0">${c.date}</span>
+<span class="text-sm font-semibold text-white">${c.title}</span>
+</div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 bg-neutral-900 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">${c.tag}</span>
+</div>
+`).join('');
+}
+
+function renderSkills() {
+const lang = SITE_CONFIG.lang;
+const list = document.getElementById('skills-list');
+list.innerHTML = SITE_CONFIG.skills.map(sk => `
+<div class="p-3.5 rounded-xl bg-[#0D0D0D] border border-neutral-800">
+<div class="text-xs font-extrabold uppercase tracking-wider text-[#D61F26] mb-1">${lang === 'de' ? sk.catDe : sk.catEn}</div>
+<div class="text-xs sm:text-sm text-neutral-200 leading-relaxed font-medium">${sk.items}</div>
+</div>
+`).join('');
+}
+
+function renderFAQs() {
+const lang = SITE_CONFIG.lang;
+const container = document.getElementById('faq-container');
+container.innerHTML = SITE_CONFIG.faqs.map((f, idx) => `
+<details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" ${idx === 0 ? 'open' : ''}>
+<summary class="flex items-center justify-between cursor-pointer font-extrabold text-sm text-[#0D0D0D] list-none">
+<span>${lang === 'de' ? f.qDe : f.qEn}</span>
+<span class="text-[#D61F26] font-black ml-3">+</span>
+</summary>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">${lang === 'de' ? f.aDe : f.aEn}</p>
+</details>
+`).join('');
+}
+
+function renderRegionModalList() {
+const lang = SITE_CONFIG.lang;
+const list = document.getElementById('region-modal-list');
+list.innerHTML = SITE_CONFIG.regions.map(r => `
+<button onclick="selectRegion('${r.name}', '${lang === 'de' ? r.typeDe : r.typeEn}')" class="text-left p-4 rounded-2xl border border-neutral-200 hover:border-[#D61F26] hover:bg-[#F5F5F7] transition">
+<div class="font-extrabold text-sm text-[#0D0D0D]">${r.name}</div>
+<div class="text-xs text-[#D61F26] font-semibold mt-1">✓ ${lang === 'de' ? r.typeDe : r.typeEn}</div>
+</button>
+`).join('');
+}
+
+function selectRegion(name, type) {
+const lang = SITE_CONFIG.lang;
+document.getElementById('selected-region-text').textContent = (lang === 'de' ? 'Aktiver Standort: ' : 'Selected Region: ') + name + ' (' + type + ')';
+document.getElementById('region-search-input').value = name;
+closeRegionModal();
+}
+
+function filterQuickRegions(val) {
+if (!val.trim()) return;
+const lang = SITE_CONFIG.lang;
+document.getElementById('selected-region-text').textContent = (lang === 'de' ? 'Verfügbar für „' : 'Available for "') + val + (lang === 'de' ? '“: Vor-Ort in Hamburg & Sofort-Fernwartung' : '": On-Site Hamburg & Instant Remote');
+}
+
+function setLanguage(lang) {
+SITE_CONFIG.lang = lang;
+renderAll();
+}
+
+function setQualTab(tab) {
+const certsBox = document.getElementById('qual-certs-box');
+const skillsBox = document.getElementById('qual-skills-box');
+['all', 'certs', 'skills'].forEach(t => {
+const btn = document.getElementById('qtab-' + t);
+btn.className = t === tab ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#D61F26] text-white transition' : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-neutral-300 hover:bg-white/20 transition';
+});
+if (tab === 'all') {
+certsBox.classList.remove('hidden'); skillsBox.classList.remove('hidden');
+certsBox.className = 'lg:col-span-7 bg-[#161618] border border-neutral-800 rounded-3xl p-6 sm:p-8';
+skillsBox.className = 'lg:col-span-5 bg-[#161618] border border-neutral-800 rounded-3xl p-6 sm:p-8';
+} else if (tab === 'certs') {
+certsBox.classList.remove('hidden'); skillsBox.classList.add('hidden');
+certsBox.className = 'lg:col-span-12 bg-[#161618] border border-neutral-800 rounded-3xl p-6 sm:p-8';
+} else {
+certsBox.classList.add('hidden'); skillsBox.classList.remove('hidden');
+skillsBox.className = 'lg:col-span-12 bg-[#161618] border border-neutral-800 rounded-3xl p-6 sm:p-8';
+}
+}
+
+function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+function openRegionModal() { document.getElementById('region-modal').classList.remove('hidden'); }
+function closeRegionModal() { document.getElementById('region-modal').classList.add('hidden'); }
+
+function handleContactSubmit(e) {
+e.preventDefault();
+const name = document.getElementById('f-name').value;
+const phone = document.getElementById('f-phone').value;
+const type = document.getElementById('f-type').value;
+const msg = document.getElementById('f-msg').value;
+const fb = document.getElementById('form-feedback');
+fb.classList.remove('hidden');
+fb.innerHTML = `✓ Vielen Dank, <strong>${name}</strong>! Ihre Anfrage (${type}) wurde vorbereitet.`;
+window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`IT-Anfrage (${type}) – ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nTelefon: ${phone}\nService: ${type}\n\nAnliegen:\n${msg}`)}`;
+}
+
+function sendFormViaWhatsApp() {
+const name = document.getElementById('f-name').value || 'Kunde';
+const type = document.getElementById('f-type').value;
+const msg = document.getElementById('f-msg').value || 'Bitte um Rückruf wegen IT-Hilfe.';
+window.open(`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hallo IMH IT Man Helper,\nName: ${name}\nBereich: ${type}\nAnliegen: ${msg}`)}`, '_blank');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+renderAll();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "it-man-helper-end.vercel.app" }],
+      "destination": "https://itmanhelper.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.itmanhelper.com" }],
+      "destination": "https://itmanhelper.com/:path*",
+      "permanent": true
+    }
+  ]
+}
