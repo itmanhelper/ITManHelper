@@ -1,6 +1,6 @@
 # IMH IT Man Helper
 
-> IT-Service und Computerhilfe aus Hamburg: Vor-Ort-Einsätze in Hamburg und Umgebung sowie Fernwartung in ganz Deutschland. Betrieben vom IT-Administrator Niklas mit über 10 Jahren IT-Erfahrung (B.Sc. Information Technology, M.Sc. Informatik; ITIL 4, Microsoft und DATEV zertifiziert). Support auf Deutsch, Englisch und Persisch.
+> IT-Service und Computerhilfe aus Hamburg: Vor-Ort-Einsätze in Hamburg und Umgebung sowie Fernwartung in ganz Deutschland. Betrieben vom IT-Administrator Niklas mit über 10 Jahren IT-Erfahrung (B.Sc. Information Technology, M.Sc. Informatik; ITIL 4, Microsoft und DATEV zertifiziert). Support auf Deutsch und Englisch.
 
 ## Kontakt
 - Telefon / WhatsApp: +49 176 32666927
