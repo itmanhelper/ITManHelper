@@ -161,8 +161,7 @@ background: #D61F26;
               "@type": "UnitPriceSpecification",
               "price": "59.00",
               "priceCurrency": "EUR",
-              "unitCode": "HUR",
-              "valueAddedTaxIncluded": true
+              "unitCode": "HUR"
             }
           },
           {
@@ -173,8 +172,7 @@ background: #D61F26;
               "@type": "UnitPriceSpecification",
               "price": "79.00",
               "priceCurrency": "EUR",
-              "unitCode": "HUR",
-              "valueAddedTaxIncluded": false
+              "unitCode": "HUR"
             }
           }
         ]
@@ -279,7 +277,7 @@ background: #D61F26;
           "name": "Was kostet Computerhilfe in Hamburg?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Privatkunden zahlen 59 € pro Stunde inkl. MwSt., per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde zzgl. MwSt., per Fernwartung 19,75 € je 15 Minuten. Es gibt keine versteckten Kosten."
+            "text": "Privatkunden zahlen 59 € pro Stunde, per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde, per Fernwartung 19,75 € je 15 Minuten. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet; es gibt keine versteckten Kosten."
           }
         },
         {
@@ -1009,7 +1007,7 @@ background: #D61F26;
 <ul class="space-y-3 text-sm text-neutral-700">
 <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-priv-li1">Vor-Ort-Service (Hamburg & Umgebung) & Fernwartung</span></li>
 <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-priv-li2">Fernwartung: <strong id="price-remote-private" class="text-[#0D0D0D]">14,75 €</strong> / 15 Min.</span></li>
-<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-priv-li3">Inkl. MwSt. · Keine versteckten Abo-Kosten</span></li>
+<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-priv-li3">Keine USt. (§ 19 UStG) · Keine versteckten Abo-Kosten</span></li>
 </ul>
 </div>
 
@@ -1038,7 +1036,7 @@ Business
 <ul class="space-y-3 text-sm text-neutral-700">
 <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-biz-li1">IT-Admin, Server, Microsoft 365 & DATEV</span></li>
 <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-biz-li2">Fernwartung: <strong id="price-remote-business" class="text-[#D61F26]">19,75 €</strong> / 15 Min.</span></li>
-<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-biz-li3">Priorisierter Support & Netzwerksicherheit (zzgl. MwSt.)</span></li>
+<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-600"></i> <span id="ui-biz-li3">Priorisierter Support & Netzwerksicherheit (keine USt., § 19 UStG)</span></li>
 </ul>
 </div>
 
@@ -1095,7 +1093,7 @@ Business
 <span>Was kostet Computerhilfe in Hamburg?</span>
 <span class="text-[#D61F26] font-black ml-3">+</span>
 </summary>
-<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Privatkunden zahlen 59 € pro Stunde inkl. MwSt., per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde zzgl. MwSt., per Fernwartung 19,75 € je 15 Minuten. Es gibt keine versteckten Kosten.</p>
+<p class="mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">Privatkunden zahlen 59 € pro Stunde, per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde, per Fernwartung 19,75 € je 15 Minuten. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet; es gibt keine versteckten Kosten.</p>
 </details>
 
 <details class="group bg-[#F5F5F7] rounded-2xl border border-neutral-200 p-4 open:bg-white open:border-[#D61F26] transition" >
@@ -1363,7 +1361,7 @@ faqs: [
 { qDe: 'Wie schnell bekomme ich Unterstützung bei einem akuten PC-Problem?', qEn: 'How quickly can I get help with an urgent computer issue?', aDe: 'Per Fernwartung (HopToDesk, RustDesk, TeamViewer, Microsoft Teams oder AnyDesk) oft noch am selben Tag innerhalb kurzer Zeit. Für Vor-Ort-Einsätze in Hamburg (20097 / 22179) vereinbaren wir kurzfristig einen Termin.', aEn: 'Via remote support often on the very same day. For on-site visits in Hamburg we schedule a prompt appointment.' },
 { qDe: 'Ist die Fernwartung sicher für meine Daten?', qEn: 'Is remote support safe for my personal or company data?', aDe: 'Ja, absolut. Die Verbindung wird Ende-zu-Ende verschlüsselt, Sie sehen jeden Schritt live auf Ihrem Bildschirm und können die Sitzung jederzeit beenden.', aEn: 'Yes, completely. The connection is end-to-end encrypted and you watch every step live.' },
 { qDe: 'Betreuen Sie sowohl Privatpersonen als auch Firmen und Kanzleien?', qEn: 'Do you support both private individuals and businesses/offices?', aDe: 'Ja! Durch über 10 Jahre IT-Erfahrung sowie Zertifizierungen in ITIL 4, DATEV, Microsoft 365 und Intune sowie Praxis mit Sophos-Firewalls betreuen wir Privathaushalte ebenso wie Unternehmen.', aEn: 'Yes! With over 10 years of IT experience and certifications in ITIL 4, DATEV, M365 and Intune plus hands-on Sophos firewall experience, we support private homes and businesses.' },
-{ qDe: 'Was kostet Computerhilfe in Hamburg?', qEn: 'How much does computer help in Hamburg cost?', aDe: 'Privatkunden zahlen 59 € pro Stunde inkl. MwSt., per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde zzgl. MwSt., per Fernwartung 19,75 € je 15 Minuten. Es gibt keine versteckten Kosten.', aEn: 'Private customers pay €59 per hour incl. VAT, or €14.75 per 15 minutes for remote support. Businesses and law/tax offices pay €79 per hour plus VAT, or €19.75 per 15 minutes remotely. No hidden costs.' },
+{ qDe: 'Was kostet Computerhilfe in Hamburg?', qEn: 'How much does computer help in Hamburg cost?', aDe: 'Privatkunden zahlen 59 € pro Stunde, per Fernwartung 14,75 € je 15 Minuten. Geschäftskunden und Kanzleien zahlen 79 € pro Stunde, per Fernwartung 19,75 € je 15 Minuten. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet; es gibt keine versteckten Kosten.', aEn: 'Private customers pay €59 per hour, or €14.75 per 15 minutes for remote support. Businesses and law/tax offices pay €79 per hour, or €19.75 per 15 minutes remotely. No VAT is charged (small business, § 19 UStG). No hidden costs.' },
 { qDe: 'Welche Programme brauche ich für die Fernwartung?', qEn: 'Which software do I need for remote support?', aDe: 'Sie können HopToDesk, RustDesk, TeamViewer, Microsoft Teams oder AnyDesk nutzen. Laden Sie einfach eines der Programme über die Download-Links auf dieser Seite herunter und geben Sie Niklas Ihre Verbindungs-ID durch.', aEn: 'You can use HopToDesk, RustDesk, TeamViewer, Microsoft Teams or AnyDesk. Just download one of them via the links on this page and give Niklas your connection ID.' },
 { qDe: 'Helfen Sie auch bei DATEV und Kanzlei-IT?', qEn: 'Do you also help with DATEV and law/tax office IT?', aDe: 'Ja. Niklas ist in DATEV Basis, DATEV DMS (Modul 1 & 2) und DATEV Unternehmen online geschult und richtet DATEV, Rechteverwaltung und Microsoft 365 für Kanzleien ein.', aEn: 'Yes. Niklas is trained in DATEV Basis, DATEV DMS (modules 1 & 2) and DATEV Unternehmen online and sets up DATEV, permissions and Microsoft 365 for offices.' },
 { qDe: 'In welchen Sprachen bieten Sie IT-Support an?', qEn: 'In which languages do you offer IT support?', aDe: 'Der IT-Support ist auf Deutsch, Englisch und Persisch (Farsi) möglich.', aEn: 'IT support is available in German, English and Persian (Farsi).' }
@@ -1421,7 +1419,7 @@ privUnit: '/ pauschal / Std.',
 privDesc: 'Schnelle Hilfe bei PC, Laptop, Mac, Drucker, WLAN & E-Mail.',
 privLi1: 'Vor-Ort-Service (Hamburg & Umgebung) & Fernwartung',
 privLi2: 'Fernwartung: <strong class="text-[#0D0D0D]">14,75 €</strong> / 15 Min.',
-privLi3: 'Inkl. MwSt. · Keine versteckten Kosten',
+privLi3: 'Keine USt. (§ 19 UStG) · Keine versteckten Kosten',
 privCta: 'Privat-Support anfordern',
 bizBadge: 'Geschäftskunden & Kanzleien',
 bizArea: 'Prioritäts-Support',
@@ -1429,7 +1427,7 @@ bizUnit: '/ pauschal / Std.',
 bizDesc: 'Professionelle Betreuung für Unternehmen & Kanzleien durch Niklas.',
 bizLi1: 'IT-Admin, Server, Microsoft 365 & DATEV',
 bizLi2: 'Fernwartung: <strong class="text-[#D61F26]">19,75 €</strong> / 15 Min.',
-bizLi3: 'Priorisierter Support (zzgl. MwSt.)',
+bizLi3: 'Priorisierter Support (keine USt., § 19 UStG)',
 bizCta: 'Business-Support anfordern',
 faqTitle: 'Wissenswertes vorab',
 formTitle: 'Schnelle Hilfe anfordern',
@@ -1487,7 +1485,7 @@ privUnit: '/ flat / hr',
 privDesc: 'Fast help for PC, laptop, Mac, printers, Wi-Fi & email.',
 privLi1: 'On-site service & remote support',
 privLi2: 'Remote support: <strong class="text-[#0D0D0D]">14.75 €</strong> / 15 min.',
-privLi3: 'Incl. VAT · No hidden fees',
+privLi3: 'No VAT (§ 19 UStG) · No hidden fees',
 privCta: 'Request Home Support',
 bizBadge: 'Business & Offices',
 bizArea: 'Priority Support',
@@ -1495,7 +1493,7 @@ bizUnit: '/ flat / hr',
 bizDesc: 'Professional IT management for companies & offices by Niklas.',
 bizLi1: 'IT Admin, Server, Microsoft 365 & DATEV',
 bizLi2: 'Remote support: <strong class="text-[#D61F26]">19.75 €</strong> / 15 min.',
-bizLi3: 'Priority support (excl. VAT)',
+bizLi3: 'Priority support (no VAT, § 19 UStG)',
 bizCta: 'Request Business Support',
 faqTitle: 'Frequently Asked Questions',
 formTitle: 'Request Fast Support',
