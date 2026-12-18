@@ -1184,6 +1184,7 @@ Business
 <p id="ui-form-sub" class="text-sm text-neutral-600 mt-1 mb-6">Hinterlassen Sie uns kurz Ihr Anliegen – wir melden uns umgehend telefonisch, per WhatsApp oder E-Mail zurück.</p>
 
 <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+<input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div class="grid sm:grid-cols-2 gap-4">
 <div>
 <label id="ui-lbl-name" class="block text-xs font-bold uppercase text-neutral-700 mb-1.5">Name / Firma *</label>
@@ -1745,16 +1746,56 @@ document.getElementById('legal-modal').classList.remove('hidden');
 }
 function closeLegalModal() { document.getElementById('legal-modal').classList.add('hidden'); }
 
-function handleContactSubmit(e) {
+async function handleContactSubmit(e) {
 e.preventDefault();
-const name = document.getElementById('f-name').value;
-const phone = document.getElementById('f-phone').value;
+const name = document.getElementById('f-name').value.trim();
+const phone = document.getElementById('f-phone').value.trim();
+const email = document.getElementById('f-email').value.trim();
 const type = document.getElementById('f-type').value;
-const msg = document.getElementById('f-msg').value;
+const msg = document.getElementById('f-msg').value.trim();
+const honey = document.getElementById('f-honey').value;
 const fb = document.getElementById('form-feedback');
+const btn = document.getElementById('ui-btn-submit');
+const esc = (t) => t.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const en = SITE_CONFIG.lang === 'en';
+if (honey) return;
+const btnText = btn.textContent;
+btn.disabled = true;
+btn.textContent = en ? 'Sending…' : 'Wird gesendet…';
+const payload = {
+_subject: `IT-Anfrage (${type}) – ${name}`,
+_template: 'table',
+_captcha: 'false',
+Name: name,
+Telefon: phone,
+'E-Mail': email || '–',
+Service: type,
+Anliegen: msg
+};
+if (email) payload._replyto = email;
+try {
+const res = await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.email}`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify(payload)
+});
+const data = await res.json().catch(() => ({}));
+if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'send failed');
+fb.className = 'mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold';
+fb.innerHTML = en
+? `✓ Thank you, <strong>${esc(name)}</strong>! Your request has been sent – we will get back to you shortly.`
+: `✓ Vielen Dank, <strong>${esc(name)}</strong>! Ihre Anfrage wurde gesendet – wir melden uns umgehend bei Ihnen.`;
+e.target.reset();
+} catch (err) {
+fb.className = 'mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm font-semibold';
+fb.innerHTML = en
+? `The request could not be sent. Please call <a class="underline" href="tel:${SITE_CONFIG.phoneTel || '+4917632666927'}">${SITE_CONFIG.phoneDisplay}</a> or use the WhatsApp button.`
+: `Die Anfrage konnte nicht gesendet werden. Bitte rufen Sie an unter <a class="underline" href="tel:+4917632666927">${SITE_CONFIG.phoneDisplay}</a> oder nutzen Sie den WhatsApp-Button.`;
+} finally {
 fb.classList.remove('hidden');
-fb.innerHTML = `✓ Vielen Dank, <strong>${name}</strong>! Ihre Anfrage (${type}) wurde vorbereitet.`;
-window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`IT-Anfrage (${type}) – ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nTelefon: ${phone}\nService: ${type}\n\nAnliegen:\n${msg}`)}`;
+btn.disabled = false;
+btn.textContent = btnText;
+}
 }
 
 function sendFormViaWhatsApp() {

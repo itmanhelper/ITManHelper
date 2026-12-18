@@ -135,3 +135,36 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* E-Mail-Links: Adresse zusätzlich in die Zwischenablage kopieren und Hinweis zeigen,
+   damit auch ohne eingerichtetes E-Mail-Programm etwas passiert. */
+(function () {
+  function toast(text) {
+    var el = document.getElementById('imh-mail-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'imh-mail-toast';
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;max-width:92vw;background:#0D0D0D;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);border:1px solid #D61F26;text-align:center';
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.style.display = 'block';
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.style.display = 'none'; }, 5000);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    var en = (document.documentElement.lang || '').indexOf('en') === 0;
+    var msg = en
+      ? 'E-mail address copied: ' + addr + ' – if no mail app opens, just paste it into your e-mail.'
+      : 'E-Mail-Adresse kopiert: ' + addr + ' – falls sich kein E-Mail-Programm öffnet, einfach in Ihr Postfach einfügen.';
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () { toast(msg); }, function () { toast(addr); });
+      } else { toast(addr); }
+    } catch (err) { toast(addr); }
+  });
+})();
