@@ -97,3 +97,41 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Google-Maps-Karte: lädt erst nach Klick (2-Klick-Lösung) */
+(function () {
+  var SRC = 'https://www.google.com/maps?q=' + encodeURIComponent('IMH IT Man Helper, Sachsenfeld 4, 20097 Hamburg') + '&output=embed';
+  var KEY = 'imh-maps';
+  function load(el) {
+    var f = document.createElement('iframe');
+    f.src = SRC; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.title = 'Google Maps – Sachsenfeld 4, 20097 Hamburg';
+    f.setAttribute('allowfullscreen', '');
+    f.style.cssText = 'border:0;width:100%;height:100%;display:block';
+    el.innerHTML = ''; el.appendChild(f);
+  }
+  function init() {
+    var maps = document.querySelectorAll('.imh-map');
+    if (!maps.length) return;
+    var remembered = false;
+    try { remembered = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    maps.forEach(function (el) {
+      el.style.cssText = 'position:relative;height:260px;border-radius:16px;overflow:hidden;background:#1a1a1a;border:1px solid #333';
+      if (remembered) { load(el); return; }
+      var en = /^en/i.test(document.documentElement.lang || '');
+      el.innerHTML =
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;color:#d4d4d4;font:13px/1.5 Inter,system-ui,sans-serif">' +
+        '<div style="font-size:28px;color:#D61F26">&#x1F4CD;</div>' +
+        '<div><strong style="color:#fff">Sachsenfeld 4, 20097 Hamburg</strong><br>' +
+        (en ? 'Loading the map transfers data (e.g. your IP address) to Google.' : 'Beim Laden der Karte werden Daten (z.&nbsp;B. Ihre IP-Adresse) an Google übertragen.') +
+        ' <a href="/datenschutz/" style="color:#fff;text-decoration:underline">' + (en ? 'Privacy policy' : 'Datenschutz') + '</a></div>' +
+        '<button type="button" style="background:#D61F26;color:#fff;border:0;border-radius:10px;padding:9px 16px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer">' + (en ? 'Show map' : 'Karte anzeigen') + '</button>' +
+        '<label style="font-size:12px;cursor:pointer"><input type="checkbox" style="vertical-align:middle;margin-right:5px">' + (en ? 'Always load maps' : 'Karten immer laden') + '</label></div>';
+      el.querySelector('button').addEventListener('click', function () {
+        if (el.querySelector('input').checked) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+        load(el);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
