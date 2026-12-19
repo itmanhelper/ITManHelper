@@ -324,7 +324,7 @@ background: #D61F26;
 }
 </script>
 
-<script src="/consent.js?v=3" defer></script>
+<script src="/consent.js?v=4" defer></script>
 </head>
 <body class="bg-white text-[#0D0D0D] antialiased selection:bg-[#D61F26] selection:text-white pb-20 md:pb-0">
 
@@ -1171,12 +1171,8 @@ Business
 <span>Standort Hamburg & Online-Kanäle</span>
 </h3>
 <p id="contact-full-address" class="text-sm text-neutral-300">IMH IT Man Helper · Sachsenfeld 4, 20097 Hamburg</p>
-<div class="imh-map"></div>
+<div class="imh-map" data-h="420"></div>
 <div class="flex flex-wrap gap-2.5 pt-1">
-<a id="contact-maps-btn" href="https://maps.app.goo.gl/uGx91Wq9pyogdf7m7" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white text-[#0D0D0D] hover:bg-neutral-200 font-bold text-xs px-4 py-2.5 rounded-xl transition">
-<i class="fa-solid fa-location-dot text-[#D61F26]"></i>
-<span>Google Maps & Bewertungen</span>
-</a>
 <a id="contact-insta-btn" href="https://www.instagram.com/itmanhelper/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#D61F26] text-white hover:bg-[#B0161C] font-bold text-xs px-4 py-2.5 rounded-xl transition">
 <i class="fa-brands fa-instagram"></i>
 <span>Instagram @itmanhelper</span>
@@ -1189,15 +1185,6 @@ Business
 <i class="fa-brands fa-whatsapp"></i>
 <span>WhatsApp schreiben</span>
 </a>
-</div>
-</div>
-<div id="bewertung" class="bg-white border-2 border-[#D61F26]/20 p-6 sm:p-7 rounded-3xl flex flex-col sm:flex-row items-center gap-5">
-<a href="https://g.page/r/CeLs1fg6PdYIEAE/review" target="_blank" rel="noopener" class="shrink-0"><img src="/bewertung-qr-code.png" alt="QR-Code zur Google-Bewertung von IMH IT Man Helper" width="140" height="138" loading="lazy" class="rounded-lg border border-neutral-200" style="width:128px;height:auto"></a>
-<div class="text-center" style="text-align:left">
-<h3 class="text-lg font-black text-[#0D0D0D]">Zufrieden mit meiner Hilfe?</h3>
-<p class="text-sm text-neutral-600 mt-1">Ich freue mich über Ihre Google-Bewertung – das dauert nur eine Minute. QR-Code mit dem Handy scannen oder direkt hier klicken.</p>
-<a href="https://g.page/r/CeLs1fg6PdYIEAE/review" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 bg-[#D61F26] hover:bg-[#B0161C] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition"><i class="fa-solid fa-star"></i> Jetzt bei Google bewerten</a>
-<a href="/bewertungen/" class="mt-3 ml-2 inline-flex items-center gap-1 text-sm font-bold text-[#D61F26] hover:underline">Alle Bewertungsportale →</a>
 </div>
 </div>
 </div>
@@ -1257,6 +1244,74 @@ Business
 </div>
 </div>
 </section>
+
+<!-- ===================================================================== -->
+<!-- BEWERTUNGEN -->
+<!-- ===================================================================== -->
+<section id="bewertung" class="py-16 md:py-20 bg-[#F5F5F7] border-t border-neutral-200">
+<style>
+.rv-grid{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:768px){.rv-grid{grid-template-columns:repeat(3,1fr)}}
+.rv-card{background:#fff;border:1px solid #e5e5e5;border-radius:1.5rem;padding:1.5rem;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.rv-card.rv-main{border:2px solid #D61F26}
+.rv-badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#D61F26;margin-bottom:.5rem}
+.rv-name{font-size:1.25rem;font-weight:900;color:#0D0D0D;display:flex;align-items:center;gap:.5rem}
+.rv-score{margin:.75rem 0 .25rem;display:flex;align-items:baseline;gap:.5rem}
+.rv-num{font-size:2.25rem;font-weight:900;color:#0D0D0D;line-height:1}
+.rv-stars{color:#F5A623;font-size:1rem;letter-spacing:.1em}
+.rv-stars.rv-empty{color:#d4d4d4}
+.rv-count{font-size:.85rem;color:#525252;margin-bottom:1.25rem}
+.rv-actions{margin-top:auto;display:flex;flex-direction:column;gap:.6rem}
+.rv-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:.9rem;padding:.75rem 1rem;border-radius:.75rem;text-decoration:none;transition:background .15s}
+.rv-btn-primary{background:#D61F26;color:#fff}.rv-btn-primary:hover{background:#B0161C}
+.rv-btn-ghost{background:#F5F5F7;color:#0D0D0D;border:1px solid #e5e5e5}.rv-btn-ghost:hover{background:#ebebee}
+.rv-btn-off{background:#F5F5F7;color:#a3a3a3;border:1px dashed #d4d4d4;cursor:default}
+.rv-qr{margin-top:2.5rem;display:flex;flex-direction:column;align-items:center;gap:1.25rem;background:#F5F5F7;border:1px solid #e5e5e5;border-radius:1.5rem;padding:1.5rem}
+@media(min-width:640px){.rv-qr{flex-direction:row}}
+.rv-qr img{width:128px;height:auto;border-radius:.5rem;border:1px solid #e5e5e5;background:#fff}
+</style>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="mb-10">
+<span class="text-xs font-extrabold uppercase tracking-widest text-[#D61F26]">Kundenstimmen</span>
+<h2 class="text-3xl sm:text-4xl font-black text-[#0D0D0D] mt-1">Bewertungen ansehen &amp; schreiben</h2>
+<p class="text-sm text-neutral-600 mt-2 max-w-2xl">Zufrieden mit meiner Hilfe? Ich freue mich über Ihre Bewertung – das dauert nur eine Minute. Oder lesen Sie, was andere Kunden sagen.</p>
+</div>
+<div class="rv-grid">
+<div class="rv-card rv-main">
+<span class="rv-badge">Am meisten gelesen</span>
+<div class="rv-name"><i class="fa-brands fa-google" style="color:#4285F4"></i> Google</div>
+<div class="rv-score"><span class="rv-num">5,0</span><span class="rv-stars" aria-label="5 von 5 Sternen"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span></div>
+<p class="rv-count">4 Bewertungen auf Google Maps</p>
+<div class="rv-actions">
+<a class="rv-btn rv-btn-primary" href="https://g.page/r/CeLs1fg6PdYIEAE/review" target="_blank" rel="noopener"><i class="fa-solid fa-pen"></i> Bewertung schreiben</a>
+<a class="rv-btn rv-btn-ghost" href="https://maps.app.goo.gl/uGx91Wq9pyogdf7m7" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Bewertungen ansehen</a>
+</div>
+</div>
+<div class="rv-card">
+<span class="rv-badge">Neu</span>
+<div class="rv-name"><i class="fa-solid fa-star" style="color:#00B67A"></i> Trustpilot</div>
+<div class="rv-score"><span class="rv-num">–</span><span class="rv-stars rv-empty" aria-label="Noch keine Bewertung"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span></div>
+<p class="rv-count">Noch keine Bewertungen – seien Sie die erste Person!</p>
+<div class="rv-actions">
+<a class="rv-btn rv-btn-primary" href="https://de.trustpilot.com/evaluate/itmanhelper.com" target="_blank" rel="noopener"><i class="fa-solid fa-pen"></i> Bewertung schreiben</a>
+<a class="rv-btn rv-btn-ghost" href="https://de.trustpilot.com/review/itmanhelper.com" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> Bewertungen ansehen</a>
+</div>
+</div>
+<div class="rv-card">
+<span class="rv-badge">Neu</span>
+<div class="rv-name"><i class="fa-solid fa-circle-check" style="color:#2F6FED"></i> Trustlocal</div>
+<div class="rv-score"><span class="rv-num">–</span><span class="rv-stars rv-empty" aria-label="Noch keine Bewertung"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span></div>
+<p class="rv-count">Noch keine Bewertungen direkt auf Trustlocal.</p>
+<div class="rv-actions">
+<a class="rv-btn rv-btn-primary" href="https://trustlocal.de/r/ee95db6dde" target="_blank" rel="noopener"><i class="fa-solid fa-pen"></i> Bewertung schreiben</a>
+<span class="rv-btn rv-btn-off" aria-disabled="true"><i class="fa-solid fa-eye"></i> Profil bald online</span>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
 
 </main>
 <!-- ===================================================================== -->

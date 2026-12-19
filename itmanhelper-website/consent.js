@@ -116,7 +116,7 @@
     var remembered = false;
     try { remembered = localStorage.getItem(KEY) === '1'; } catch (e) {}
     maps.forEach(function (el) {
-      el.style.cssText = 'position:relative;height:260px;border-radius:16px;overflow:hidden;background:#1a1a1a;border:1px solid #333';
+      el.style.cssText = 'position:relative;height:' + (parseInt(el.getAttribute('data-h'),10) || 260) + 'px;border-radius:16px;overflow:hidden;background:#1a1a1a;border:1px solid #333';
       if (remembered) { load(el); return; }
       var en = /^en/i.test(document.documentElement.lang || '');
       el.innerHTML =
