@@ -1,0 +1,4 @@
+Contact: mailto:info@itmanhelper.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://itmanhelper.com/.well-known/security.txt
