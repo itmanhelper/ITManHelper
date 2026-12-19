@@ -323,7 +323,7 @@ background: #D61F26;
 }
 </script>
 
-<script src="/consent.js?v=2" defer></script>
+<script src="/consent.js?v=3" defer></script>
 </head>
 <body class="bg-white text-[#0D0D0D] antialiased selection:bg-[#D61F26] selection:text-white pb-20 md:pb-0">
 
@@ -1786,6 +1786,7 @@ fb.innerHTML = en
 ? `✓ Thank you, <strong>${esc(name)}</strong>! Your request has been sent – we will get back to you shortly.`
 : `✓ Vielen Dank, <strong>${esc(name)}</strong>! Ihre Anfrage wurde gesendet – wir melden uns umgehend bei Ihnen.`;
 e.target.reset();
+if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { method: 'kontaktformular', page_path: location.pathname });
 } catch (err) {
 fb.className = 'mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm font-semibold';
 fb.innerHTML = en

@@ -168,3 +168,15 @@
     } catch (err) { toast(addr); }
   });
 })();
+
+/* Kundenkontakte messen: Anruf-, WhatsApp- und E-Mail-Klicks als GA4-Ereignis "generate_lead" (nur nach Zustimmung) */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof window.gtag !== 'function') return;
+    var h = a.getAttribute('href') || '';
+    var method = /^tel:/i.test(h) ? 'anruf' : /wa\.me\//i.test(h) ? 'whatsapp' : /^mailto:/i.test(h) ? 'email' : null;
+    if (!method) return;
+    window.gtag('event', 'generate_lead', { method: method, page_path: location.pathname });
+  }, true);
+})();
