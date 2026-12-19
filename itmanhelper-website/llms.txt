@@ -13,6 +13,7 @@
 - Privatkunden: 59 € pro Stunde (vor Ort und Fernwartung); Fernwartung 14,75 € je 15 Minuten
 - Geschäftskunden & Kanzleien: 79 € pro Stunde, Prioritäts-Support; Fernwartung 19,75 € je 15 Minuten
 - Keine versteckten Kosten
+- Webdesign und Digital Marketing: Preise auf Anfrage, nach Bedarf und projektbasiert
 
 ## Leistungen
 - PC- und Mac-Hilfe: Windows 10/11, macOS, Einrichtung neuer Geräte, Systemoptimierung, Treiber
@@ -23,6 +24,8 @@
 - Datensicherung: Veeam Backup & Replication, Acronis, Terra Cloud
 - Endpoint-Management: Microsoft Intune, Apple-Geräte, Opsi, NinjaOne, Baramundi
 - Smartphone-Hilfe (iPhone, iPad, Android), Virenentfernung, IT-Sicherheit
+- Webdesign: moderne Webseiten, Relaunch, Domain, Hosting und Pflege
+- Digital Marketing: Google Unternehmensprofil, lokale SEO, Social Media, Google Ads
 
 ## Fernwartung
 Unterstützte Tools: HopToDesk, RustDesk, TeamViewer, Microsoft Teams, AnyDesk. Die Verbindung ist verschlüsselt, der Kunde sieht jeden Schritt live und kann die Sitzung jederzeit beenden. Hilfe oft noch am selben Tag.
@@ -40,6 +43,8 @@ Privatpersonen, kleine und mittlere Unternehmen, Steuerberater- und Anwaltskanzl
 - [Datensicherung & Backup Hamburg](https://itmanhelper.com/datensicherung-backup-hamburg/): Automatische Backups für PC, Mac, Handy, NAS, Server und Microsoft 365
 - [Telefonanlage & VoIP Hamburg](https://itmanhelper.com/telefonanlage-voip-hamburg/): Cloud-Telefonanlage, VoIP, Microsoft Teams-Telefonie und Swyx
 - [Digitalisierung & KI Hamburg](https://itmanhelper.com/digitalisierung-ki-hamburg/): Microsoft 365, digitale Abläufe, KI-Assistenten und Anwendungsbetreuung für kleine Unternehmen
+- [Webdesign Hamburg](https://itmanhelper.com/webdesign-hamburg/): Webseiten für kleine Unternehmen, Preise auf Anfrage
+- [Digital Marketing Hamburg](https://itmanhelper.com/digital-marketing-hamburg/): Google Unternehmensprofil, lokale SEO, Social Media, Preise auf Anfrage
 - [Fernwartung](https://itmanhelper.com/fernwartung/): IT-Hilfe per Fernwartung in ganz Deutschland
 - [DATEV-Support](https://itmanhelper.com/datev-support/): DATEV und Kanzlei-IT für Steuerberater und Rechtsanwälte
 - [IT-Betreuung für Unternehmen](https://itmanhelper.com/it-betreuung-unternehmen/): externer IT-Administrator für KMU
