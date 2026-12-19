@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://itmanhelper.com/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
+<url><loc>https://itmanhelper.com/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
 <url><loc>https://itmanhelper.com/computerhilfe-hamburg/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 <url><loc>https://itmanhelper.com/datenschutz/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
 <url><loc>https://itmanhelper.com/datev-support/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://itmanhelper.com/en/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://itmanhelper.com/fernwartung/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://itmanhelper.com/impressum/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
-<url><loc>https://itmanhelper.com/it-betreuung-unternehmen/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/it-betreuung-unternehmen/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 <url><loc>https://itmanhelper.com/ratgeber/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
 <url><loc>https://itmanhelper.com/ratgeber/datev-probleme-nach-update/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
 <url><loc>https://itmanhelper.com/ratgeber/outlook-startet-nicht/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
@@ -16,4 +16,8 @@
 <url><loc>https://itmanhelper.com/computerhilfe-senioren-hamburg/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 <url><loc>https://itmanhelper.com/pc-reparatur-hamburg/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 <url><loc>https://itmanhelper.com/pc-notdienst-hamburg/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/netzwerk-wlan-einrichten-hamburg/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/datensicherung-backup-hamburg/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/telefonanlage-voip-hamburg/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://itmanhelper.com/digitalisierung-ki-hamburg/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 </urlset>

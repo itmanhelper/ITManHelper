@@ -36,6 +36,10 @@ Privatpersonen, kleine und mittlere Unternehmen, Steuerberater- und Anwaltskanzl
 - [Computerhilfe für Senioren](https://itmanhelper.com/computerhilfe-senioren-hamburg/): Hausbesuch in Hamburg, geduldige Hilfe bei PC, Tablet, Smartphone und E-Mail
 - [PC- & Laptop-Reparatur Hamburg](https://itmanhelper.com/pc-reparatur-hamburg/): Reparatur vor Ort – Windows startet nicht, langsamer Rechner, Neuinstallation, Virenentfernung
 - [PC-Notdienst Hamburg](https://itmanhelper.com/pc-notdienst-hamburg/): Schnelle Hilfe bei Computer-Notfällen, oft am selben Tag per Fernwartung
+- [WLAN & Netzwerk einrichten Hamburg](https://itmanhelper.com/netzwerk-wlan-einrichten-hamburg/): Router, Mesh-WLAN, Büro-Netzwerk, Firewall und VPN
+- [Datensicherung & Backup Hamburg](https://itmanhelper.com/datensicherung-backup-hamburg/): Automatische Backups für PC, Mac, Handy, NAS, Server und Microsoft 365
+- [Telefonanlage & VoIP Hamburg](https://itmanhelper.com/telefonanlage-voip-hamburg/): Cloud-Telefonanlage, VoIP, Microsoft Teams-Telefonie und Swyx
+- [Digitalisierung & KI Hamburg](https://itmanhelper.com/digitalisierung-ki-hamburg/): Microsoft 365, digitale Abläufe, KI-Assistenten und Anwendungsbetreuung für kleine Unternehmen
 - [Fernwartung](https://itmanhelper.com/fernwartung/): IT-Hilfe per Fernwartung in ganz Deutschland
 - [DATEV-Support](https://itmanhelper.com/datev-support/): DATEV und Kanzlei-IT für Steuerberater und Rechtsanwälte
 - [IT-Betreuung für Unternehmen](https://itmanhelper.com/it-betreuung-unternehmen/): externer IT-Administrator für KMU
