@@ -33,6 +33,9 @@ Privatpersonen, kleine und mittlere Unternehmen, Steuerberater- und Anwaltskanzl
 ## Seiten
 - [Startseite](https://itmanhelper.com/): Überblick, Leistungen, Preise, Zertifizierungen, FAQ und Kontakt
 - [Computerhilfe Hamburg](https://itmanhelper.com/computerhilfe-hamburg/): Vor-Ort-Service in Hamburg, Norderstedt und Umgebung
+- [Computerhilfe für Senioren](https://itmanhelper.com/computerhilfe-senioren-hamburg/): Hausbesuch in Hamburg, geduldige Hilfe bei PC, Tablet, Smartphone und E-Mail
+- [PC- & Laptop-Reparatur Hamburg](https://itmanhelper.com/pc-reparatur-hamburg/): Reparatur vor Ort – Windows startet nicht, langsamer Rechner, Neuinstallation, SSD-Aufrüstung
+- [PC-Notdienst Hamburg](https://itmanhelper.com/pc-notdienst-hamburg/): Schnelle Hilfe bei Computer-Notfällen, oft am selben Tag per Fernwartung
 - [Fernwartung](https://itmanhelper.com/fernwartung/): IT-Hilfe per Fernwartung in ganz Deutschland
 - [DATEV-Support](https://itmanhelper.com/datev-support/): DATEV und Kanzlei-IT für Steuerberater und Rechtsanwälte
 - [IT-Betreuung für Unternehmen](https://itmanhelper.com/it-betreuung-unternehmen/): externer IT-Administrator für KMU
