@@ -1787,6 +1787,7 @@ document.getElementById('selected-region-text').textContent = (lang === 'de' ? '
 }
 
 function setLanguage(lang) {
+if (lang === 'en') { window.location.href = '/en/'; return; }
 SITE_CONFIG.lang = lang;
 renderAll();
 }
