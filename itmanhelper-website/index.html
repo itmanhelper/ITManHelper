@@ -1763,18 +1763,18 @@ const btnText = btn.textContent;
 btn.disabled = true;
 btn.textContent = en ? 'Sending…' : 'Wird gesendet…';
 const payload = {
-_subject: `IT-Anfrage (${type}) – ${name}`,
-_template: 'table',
-_captcha: 'false',
+access_key: '0a171601-502c-40b3-a8a3-0ee340aa3d98',
+subject: `IT-Anfrage (${type}) – ${name}`,
+from_name: 'IMH Website-Kontaktformular',
 Name: name,
 Telefon: phone,
 'E-Mail': email || '–',
 Service: type,
 Anliegen: msg
 };
-if (email) payload._replyto = email;
+if (email) payload.replyto = email;
 try {
-const res = await fetch(`https://formsubmit.co/ajax/bf2f22e9c6c3b504d5a4e8ed7f8e0f74`, {
+const res = await fetch('https://api.web3forms.com/submit', {
 method: 'POST',
 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
 body: JSON.stringify(payload)
